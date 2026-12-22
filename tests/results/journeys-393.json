@@ -1,0 +1,107 @@
+[
+ {
+  "test": 1,
+  "name": "Guest, search, property, login, send enquiry",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 2,
+  "name": "Sign up, OTP, role, seeker onboarding, home",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 3,
+  "name": "Save, saved page, remove, undo",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 4,
+  "name": "Compare, open details",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 5,
+  "name": "Schedule visit, partner confirms, seeker is told",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 6,
+  "name": "Partner sign up, add property, save draft, resume, submit",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 7,
+  "name": "Admin review, approve, live in Explore",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 8,
+  "name": "Admin rejects, partner edits and sends again",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 9,
+  "name": "Verification, payment, admin approval, Verified badge",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 10,
+  "name": "Boost, payment, active promotion",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 11,
+  "name": "Forgot password, OTP, reset, login",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 12,
+  "name": "Switch Seeker and Partner without losing data",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 13,
+  "name": "Search, filters, sorting, clear all",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 14,
+  "name": "Phone layout and keyboard use",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ },
+ {
+  "test": 15,
+  "name": "Refresh, back, forward, logout, session",
+  "width": 393,
+  "result": "passed",
+  "why": ""
+ }
+]

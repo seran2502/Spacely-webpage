@@ -1,0 +1,33 @@
+{
+  "name": "spacely-web",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Spacely Web V3: one website for people who need commercial space, partners who list it, and administrators. Prototype with simulated data.",
+  "author": "Seran K.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "vite build --mode single",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test:journeys": "npm run build:single && node tests/journeys.cjs --w=1440 && node tests/journeys.cjs --w=393",
+    "test:screens": "npm run build:single && node tests/screens.cjs --axe",
+    "test:controls": "npm run build:single && node tests/controls.cjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.95.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
