@@ -919,12 +919,12 @@ All drawn as SVG in the Spacely colours, with a transparent background. The draw
 
 | File | Status | Shown on | Picture |
 |---|---|---|---|
-| `illustrations/auth-login.svg` | Ready | Log in and code log in pages | Person using a commercial property platform on a laptop |
+| `illustrations/auth-login.svg` | Ready | Log in to continue window, for guests | Person using a commercial property platform on a laptop |
 | `illustrations/auth-signup.svg` | Ready | Create account page | Person creating a new account |
 | `illustrations/auth-otp.svg` | Ready | Code verification pages | Phone with a secure code |
 | `illustrations/auth-reset.svg` | Ready | Forgot password and new password pages | Secure lock and account recovery |
-| `illustrations/role-seeker.svg` | Ready | Role choice, looking for space | Person searching for spaces on a map. Reused from the Spacely app |
-| `illustrations/role-partner.svg` | Ready | Role choice, listing a space. Also For partners and the landing page | Two people shaking hands in front of a warehouse. Reused from the Spacely Partner app |
+| `illustrations/role-seeker.svg` | Ready | Spacely login, and role choice | Person searching for spaces on a map. Reused from the Spacely app |
+| `illustrations/role-partner.svg` | Ready | Spacely Partner login, role choice, For partners and the landing page | Two people shaking hands in front of a warehouse. Reused from the Spacely Partner app |
 | `illustrations/no-saved.svg` | Ready | Saved spaces, empty | No saved spaces |
 | `illustrations/no-results.svg` | Ready | Explore, help search and admin lists, nothing found | No search results |
 | `illustrations/no-enquiries.svg` | Ready | Enquiries, empty | No enquiries |
@@ -947,4 +947,4 @@ All drawn as SVG in the Spacely colours, with a transparent background. The draw
 - `illustrations/denied.svg`: page without permission in the administrator area.
 - `marketing/loading-dock.webp`: stand-in on the landing page.
 - One photo each for `avadi-industrial-shed`, `padi-storage-unit` and `madhavaram-truck-parking`, three more sample listings.
-- `brand/logo.svg` and `brand/google.png`.
+- `brand/logo.svg` and the Google, Facebook and X logos.

@@ -44,7 +44,17 @@ On the first run, 7 of the 15 journeys failed. Three came from real faults in th
 | The landing page photo could stay hidden behind its grey loading placeholder. The first image check missed this, because the file itself had loaded | The loading state now follows the photo itself, and the screen test looks for hidden photos | Tested on a fresh load at 11 widths |
 | Profile photos of two partners and the administrators would not appear when added later | They are found by file name | Tested with stand-in pictures in a copy of the project |
 
-## The 15 journeys
+## Changes after the first delivery
+
+| Request | Solution | Status |
+|---|---|---|
+| Login should look like the Spacely and Spacely Partner apps | Login and sign up use the apps' logo, words, welcome pictures, field icons and button order, with a switch between Spacely and Spacely Partner | Tested, journey 16 |
+| X login was missing | Google, Facebook and X, all simulated | Tested, journey 16 |
+| The administrator login was hard to find | Linked at the bottom of the login page, in the footer and in the phone menu. Still not in sign-up or the role choice | Tested, journey 16 opens every section |
+
+## The 16 journeys
+
+Journeys 1 to 15 come from the brief. Journey 16 was added for the login changes.
 
 Run in Chromium on the final build at 1440 and 393 px, on the one-file preview. Also run at 1440 px on the normal build through a local web server.
 
@@ -65,17 +75,18 @@ Run in Chromium on the final build at 1440 and 393 px, on the one-file preview. 
 | 13 | Search, filters, sorting, clear all | Passed | Passed | Passed |
 | 14 | Phone layout and keyboard use | Passed | Passed | Passed |
 | 15 | Refresh, back, forward, logout, session | Passed | Passed | Passed |
+| 16 | Spacely and Spacely Partner login, X login, administrator login and every panel section | Passed | Passed | Passed |
 
-**Passed: 15. Failed: 0. Could not be run: 0.**
+**Passed: 16. Failed: 0. Could not be run: 0.**
 
 ## Other checks
 
 | Check | How | Result |
 |---|---|---|
-| Dead buttons | 797 buttons pressed at 1440 px, one of each label on each screen | None without a result |
-| Broken links | 216 internal links opened | None broken |
-| Widths 1920, 1440, 1366, 1280, 1024, 768, 430, 393, 375, 360, 320 | 101 screens at each, 1,111 in all | No sideways scrolling, no missing or hidden photos |
-| Accessibility rules | axe, WCAG 2.0, 2.1 and 2.2, levels A and AA, on the same 1,111 | No violations |
+| Dead buttons | 833 buttons pressed at 1440 px, one of each label on each screen | Only chart columns, which show their value on hover and focus |
+| Broken links | 245 internal links opened | None broken |
+| Widths 1920, 1440, 1366, 1280, 1024, 768, 430, 393, 375, 360, 320 | 103 screens at each, 1,133 in all | No sideways scrolling, no missing or hidden photos |
+| Accessibility rules | axe, WCAG 2.0, 2.1 and 2.2, levels A and AA, on the same 1,133 | No violations |
 | Errors in the browser console | During all of the above | None |
 | Files loaded from other websites | Six main pages of the normal build | None |
 | Type check and both builds | `npm run build`, `npm run build:single` | Passed |
@@ -87,7 +98,7 @@ Automatic accessibility rules find only part of all possible problems. This is n
 ## Small things still open
 
 - At 320 px, "Priya Sharma" on the profile page, "Sharma Distributors" in an enquiry and "Poonamallee Storage Hub" on the seeker home are slightly wider than their space.
-- At 768 px, the logo link on the login page is 30 px tall and one close button on the seeker home is 24 px. Both are under the 44 px aim, but at or above the 24 px that WCAG 2.2 AA asks for.
+- At 768 px, one close button on the seeker home is 24 px. That is under the 44 px aim, but meets the 24 px that WCAG 2.2 AA asks for.
 - 58 photographs are missing, so 11 of the 12 named properties show one photo. See `Spacely-Image-Prompts.md`.
 
 ## Not tested

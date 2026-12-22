@@ -1,6 +1,6 @@
 # Spacely Web V3: screen inventory
 
-Addresses come after `#`, for example `index.html#/explore`. "Opened" in testing means the 101 screen variants used in the width check, which include the most used states below.
+Addresses come after `#`, for example `index.html#/explore`. "Opened" in testing means the 103 screen variants used in the width check, which include the most used states below.
 
 ## Public pages, no login
 
@@ -30,9 +30,9 @@ Addresses come after `#`, for example `index.html#/explore`. "Opened" in testing
 
 | Screen | Address | States and actions |
 |---|---|---|
-| Log in | `/login` | Field errors, wrong details, busy, suspended account, simulated Google, remember me |
+| Log in | `/login` `/login?for=partner` | Spacely and Spacely Partner, field errors, wrong details, busy, suspended account, simulated Google, Facebook and X, remember me |
 | Log in with a code | `/login/otp` | Number or email, code entry |
-| Create account | `/signup` | Password rules, already registered, field errors |
+| Create account | `/signup` `/signup?for=partner` | Password rules, already registered, field errors |
 | Enter code | `/verify` | Paste, countdown, wrong, expired, change number, done |
 | Forgot password | `/forgot` | Unknown account, code |
 | New password | `/reset` | Rules, done |

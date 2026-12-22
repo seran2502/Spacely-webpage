@@ -103,5 +103,12 @@
   "width": 393,
   "result": "passed",
   "why": ""
+ },
+ {
+  "test": 16,
+  "name": "Spacely and Spacely Partner login, X login, administrator login and every panel section",
+  "width": 393,
+  "result": "passed",
+  "why": ""
  }
 ]

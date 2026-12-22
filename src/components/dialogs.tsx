@@ -6,7 +6,7 @@ import { getWant, setWant, here, useGate } from '../lib/gate';
 import { GEO, LOCALITIES, SLOTS } from '../lib/seed';
 import { cover, dayFree, inr, listingOf, months, photos, slotFree, sqft, todayIso, userOf, visitWhen, weekday, estimate, maskPhone } from '../lib/util';
 import type { Listing } from '../lib/types';
-import { Area, Avatar, Btn, Calendar, Done, Field, IconBtn, Modal, Note, Num, Pic, Radio, Sel, Txt, cx, useForm, wait } from './ui';
+import { Illo, Area, Avatar, Btn, Calendar, Done, Field, IconBtn, Modal, Note, Num, Pic, Radio, Sel, Txt, cx, useForm, wait } from './ui';
 
 export const Summary = ({ l }: { l: Listing }) => <div className="row g12 box"><Pic src={cover(l)?.src} className="t72" /><div className="f1"><p className="b ell">{l.name}</p><p className="s mut">{l.locality}, {l.rent ? `${inr(l.rent)} a month, ` : ''}{sqft(l.area)}</p></div></div>;
 export const DURATIONS: [string, string][] = [['1', '1 month'], ['2', '2 months'], ['3', '3 months'], ['6', '6 months'], ['12', '12 months'], ['24', '24 months']];
@@ -56,11 +56,11 @@ function Report({ m }: { m: any }) {
 const WANT: Record<string, string> = { save: 'Log in to save this space', enquiry: 'Log in to send an enquiry', visit: 'Log in to schedule a visit', message: 'Log in to message the owner', list: 'Log in to list your space' };
 function Auth({ want }: { want: string }) {
   const { open } = useStore(), nav = useNavigate(), go = (p: string) => { open(null); nav(p); };
-  return <Modal title={WANT[want] || 'Log in to continue'} close={() => { setWant(null); open(null); }} foot={<><Btn kind="sec" onClick={() => go('/signup')}>Create account</Btn><Btn data-autofocus onClick={() => go('/login')}>Log in</Btn></>}><p>{want === 'list' ? 'A basic listing is free. After you log in, we will take you to the first step.' : 'It is free. After you log in, we will bring you back here to finish.'}</p></Modal>;
+  return <Modal title={WANT[want] || 'Log in to continue'} close={() => { setWant(null); open(null); }} foot={<><Btn kind="sec" onClick={() => go('/signup')}>Create account</Btn><Btn data-autofocus onClick={() => go('/login')}>Log in</Btn></>}><Illo name="auth-login" h={130} /><p>{want === 'list' ? 'A basic listing is free. After you log in, we will take you to the first step.' : 'It is free. After you log in, we will bring you back here to finish.'}</p></Modal>;
 }
-function Google() {
+function Social({ by }: { by: string }) {
   const { db, open } = useStore(), { finish } = useGate();
-  return <Modal title="Continue with Google" close={() => open(null)}><Note>This is a simulated Google sign-in. No Google account is used. Choose a demo person.</Note><div className="card lst">{db.users.filter((u) => ['priya', 'karthik', 'arjun', 'meena'].includes(u.id)).map((u) => <button type="button" className="li mid" key={u.id} onClick={() => { open(null); finish(u.id, true); }}><Avatar u={u} /><span className="f1"><span className="b blk">{u.name}</span><span className="s mut">{u.partner ? 'Partner' : 'Seeker'}, {u.email}</span></span></button>)}</div></Modal>;
+  return <Modal title={`Continue with ${by}`} close={() => open(null)}><Note>This is a simulated {by} sign-in. No {by} account is used. Choose a demo person.</Note><div className="card lst">{db.users.filter((u) => ['priya', 'karthik', 'arjun', 'meena'].includes(u.id)).map((u) => <button type="button" className="li mid" key={u.id} onClick={() => { open(null); finish(u.id, true); }}><Avatar u={u} /><span className="f1"><span className="b blk">{u.name}</span><span className="s mut">{u.partner ? 'Partner' : 'Seeker'}, {u.email}</span></span></button>)}</div></Modal>;
 }
 function Share({ id }: { id: string }) {
   const { db, open, toast } = useStore(), l = listingOf(db, id), url = location.href.split('#')[0] + '#/property/' + id, text = `${l.name}, ${l.locality}: ${sqft(l.area)} for ${inr(l.rent)} a month`;
@@ -92,7 +92,7 @@ export function Dialogs() {
   if (m.kind === 'share') return <Share key={k} id={m.id!} />;
   if (m.kind === 'where') return <Where />;
   if (m.kind === 'swap') return <Swap id={m.id!} />;
-  if (m.kind === 'google') return <Google />;
+  if (m.kind === 'social') return <Social by={m.id!} />;
   if (m.kind === 'photos') return <Viewer id={m.id!} at={m.at} />;
   if (m.kind === 'auth' && !user) return <Auth want={m.want || getWant()?.kind || ''} />;
   if (!user) return null;

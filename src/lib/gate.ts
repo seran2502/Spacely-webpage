@@ -6,6 +6,10 @@ export type Want = { path: string; kind?: 'save' | 'enquiry' | 'visit' | 'messag
 const K = 'spacely-next';
 export const getWant = (): Want | null => { try { return JSON.parse(sessionStorage.getItem(K) || 'null'); } catch { return null; } };
 export const setWant = (w: Want | null) => (w ? sessionStorage.setItem(K, JSON.stringify(w)) : sessionStorage.removeItem(K));
+/** Which login the person chose: Spacely or Spacely Partner. Kept in memory until they are logged in. */
+let side: 'seeker' | 'partner' | undefined;
+export const setSide = (s?: 'seeker' | 'partner') => { side = s; };
+export const getSide = () => side;
 export const here = () => location.hash.replace(/^#/, '') || '/';
 export function useGate() {
   const { db, user, act, open, login, toast } = useStore(), nav = useNavigate();
@@ -22,9 +26,12 @@ export function useGate() {
     need: (kind: NonNullable<Want['kind']>, id?: string) => { const w: Want = { path: here(), kind, id }; if (user) run(w, user.id); else { setWant(w); open({ kind: 'auth', want: kind }); } },
     /** Logs in and takes the person back to what they were doing. */
     finish: (uid: string, remember = false, to?: string) => {
-      const w = getWant(), me = db.users.find((u) => u.id === uid); setWant(null);
-      const partner = w?.path.startsWith('/partner') || (!w && !!me?.partner);
-      login(uid, partner ? 'partner' : 'seeker', remember); nav(to || w?.path || (partner ? '/partner' : '/home'), { replace: true });
+      let w = getWant(); const me = db.users.find((u) => u.id === uid); setWant(null);
+      // Choosing the other account on the login page wins over a page that belongs to the first one.
+      if (w && !w.kind && side && (side === 'partner') !== w.path.startsWith('/partner')) w = null;
+      const partner = w ? w.path.startsWith('/partner') : side === 'partner' || (!!me?.partner && (!me.seeker || !side));
+      side = undefined; login(uid, partner ? 'partner' : 'seeker', remember);
+      nav(to || w?.path || (partner ? (me?.partner ? '/partner' : '/onboarding/partner') : '/home'), { replace: true });
       if (w?.kind && !to) setTimeout(() => run(w, uid), 60);
     },
   };

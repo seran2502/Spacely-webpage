@@ -167,3 +167,12 @@ body:has(.cbar) .toasts{bottom:100px}
 
 .agr{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:16px;margin-bottom:24px}
 @media(max-width:1100px){.aulg{min-height:44px}}
+
+/* Login and sign up, after the Spacely and Spacely Partner apps */
+.sgm{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:14px;background:var(--surf);margin:4px 0}
+.sgm a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border-radius:10px;font-size:15px;line-height:20px;color:var(--t2);text-align:center}
+.sgm a:hover{color:var(--ink)}.sgm .on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(13,17,22,.14)}
+.ulk{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}.ulk:hover{color:var(--pri)}.ulk.s{display:inline-flex;align-items:center;gap:6px}
+.ctr{text-align:center;align-self:center}.auw{align-items:center;max-width:420px}.auL .illo{max-width:100%;object-fit:contain}.auq{font-size:30px;line-height:38px}
+.soc img{border-radius:4px}
+.auL>a{min-height:44px;display:inline-flex;align-items:center}
