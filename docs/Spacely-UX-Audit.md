@@ -1,6 +1,6 @@
-# Spacely Web V3: UX audit
+# Spacely Web V4: UX audit
 
-What was wrong in the version 2 preview or came up while building version 3, what was done, and how it was tested. Last checked 22 December 2026.
+What was wrong in the version 2 preview or came up while building version 3, what was done, and how it was tested. Last checked 23 December 2026.
 
 **Status words:** *Tested* means a script or a check on screen covered the fix. *Not tested* means no check was made.
 
@@ -19,6 +19,14 @@ What was wrong in the version 2 preview or came up while building version 3, wha
 | Filters and place in the list were lost after opening a space | They are kept in the address and the list returns to the same place | Tested, journey 15 |
 | Adding a space was a picture, not a form | Eight working steps with drafts, checks, photo upload and review | Tested, journey 6 |
 | Verification and boosts had no payment steps | Simulated payment with success, failure and retry | Tested, journeys 9 and 10. The failed payment and retry path passed a separate check |
+
+## Changes in version 4
+
+| Request | What was done | Status |
+|---|---|---|
+| A look in the direction of Swiggy, Zomato and Zepto, with a futuristic feel | New layouts for all three roles, and a floor plan that shows real size | Tested, all screens |
+| Leave input fields and logins empty | Every create form starts empty. Demo logins are plain text and no longer fill the fields. Partner setup shows the saved name and contact details and does not ask for them again | Tested, journeys 1, 2, 5, 6 and 11 |
+| Inputs like the mobile apps | Same height, corners, spacing, icons, focus and error style as the app code | Compared with the app style sheet |
 
 ## Problems found and fixed while testing version 3
 
@@ -83,22 +91,22 @@ Run in Chromium on the final build at 1440 and 393 px, on the one-file preview. 
 
 | Check | How | Result |
 |---|---|---|
-| Dead buttons | 833 buttons pressed at 1440 px, one of each label on each screen | Only chart columns, which show their value on hover and focus |
-| Broken links | 245 internal links opened | None broken |
-| Widths 1920, 1440, 1366, 1280, 1024, 768, 430, 393, 375, 360, 320 | 103 screens at each, 1,133 in all | No sideways scrolling, no missing or hidden photos |
-| Accessibility rules | axe, WCAG 2.0, 2.1 and 2.2, levels A and AA, on the same 1,133 | No violations |
+| Dead buttons | 846 buttons pressed at 1440 px, one of each label on each screen | None dead. One row arrow could not be pressed because its row was already at the start |
+| Broken links | 219 internal links opened | None broken |
+| Widths 1920, 1440, 1366, 1280, 1100, 1024, 820, 768, 430, 393, 375, 360, 320 | 103 screens at each, 1,339 in all | No sideways scrolling, no missing or hidden photos |
+| Accessibility rules | axe, WCAG 2.0, 2.1 and 2.2, levels A and AA, on the same 1,339 | No violations |
 | Errors in the browser console | During all of the above | None |
 | Files loaded from other websites | Six main pages of the normal build | None |
 | Type check and both builds | `npm run build`, `npm run build:single` | Passed |
 
-All of these ran on the final build.
+The journeys and the button check ran on the final build. The 1366 and 1280 px screens ran just before a last change that only affects widths up to 1100 px. The normal build also passed all 16 journeys over http at 1440 px.
 
 Automatic accessibility rules find only part of all possible problems. This is not proof that the site meets WCAG 2.2 AA.
 
 ## Small things still open
 
-- At 320 px, "Priya Sharma" on the profile page, "Sharma Distributors" in an enquiry and "Poonamallee Storage Hub" on the seeker home are slightly wider than their space.
-- At 768 px, one close button on the seeker home is 24 px. That is under the 44 px aim, but meets the 24 px that WCAG 2.2 AA asks for.
+- At 320 px, "Priya Sharma" on the profile page and "Sharma Distributors" in an enquiry are slightly wider than their space.
+- The rent on each photo is checked by eye. The accessibility tool cannot measure text over a photo.
 - 58 photographs are missing, so 11 of the 12 named properties show one photo. See `Spacely-Image-Prompts.md`.
 
 ## Not tested

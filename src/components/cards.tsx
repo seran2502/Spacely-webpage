@@ -1,5 +1,6 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Scale, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Heart, Scale, Zap } from 'lucide-react';
 import { useStore } from '../lib/store';
 import { useGate } from '../lib/gate';
 import type { Listing } from '../lib/types';
@@ -18,15 +19,25 @@ export function Compare({ l, label }: { l: Listing; label?: boolean }) {
   return <button type="button" className={label ? 'btn sec cmpb' : 'cmpb link2'} aria-pressed={on} aria-label={`${on ? 'In Compare' : 'Compare'}: ${l.name}`} onClick={click}><Scale size={18} aria-hidden="true" />{on ? 'In Compare' : 'Compare'}</button>;
 }
 export function Tags({ l }: { l: Listing }) { const { db } = useStore(); return <>{l.status !== 'Live' ? <Badge np>Unavailable</Badge> : promoted(db, l.id) && <Badge np>Promoted</Badge>}</>; }
+const free = (l: Listing) => (l.status !== 'Live' ? 'Not available now' : available(l) === 'Now' ? 'Free now' : `Free from ${available(l)}`);
+const Shot = ({ l }: { l: Listing }) => <div className="im"><Link to={'/property/' + l.id} tabIndex={-1} aria-hidden="true" className="iml"><Pic src={cover(l)?.src} /></Link><div className="bs"><Tags l={l} /></div><Save l={l} /><p className="tagp"><span className="big">{inr(l.rent)}</span> a month</p></div>;
+/** Photo first, with the rent on it. Used in every row of spaces. */
 export function VCard({ l, foot, tag: H = 'h3' }: { l: Listing; foot?: React.ReactNode; tag?: 'h2' | 'h3' }) {
-  return <article className="vc"><div className="im"><Pic src={cover(l)?.src} alt={cover(l)?.alt} /><div className="bs"><Tags l={l} /></div><Save l={l} /></div><div className="bd"><div className="row sp g8 mh24"><p className="s mut">{l.type}</p>{l.verified && <Badge>Verified</Badge>}</div><H className="h4 ell"><Link to={'/property/' + l.id}>{l.name}</Link></H><p className="s mut">{l.locality}, Chennai</p><div className="row sp g8 mt8"><p><b>{inr(l.rent)}</b><span className="s mut"> /month</span></p><span className="s">{sqft(l.area)}</span></div><p className="s mut">{psf(l)} per sq. ft.</p><div className="vf0"><span className="s mut">{l.status !== 'Live' ? 'Not available now' : available(l) === 'Now' ? 'Available now' : `From ${available(l)}`}</span><Compare l={l} /></div>{foot}</div></article>;
+  return <article className="vc"><Shot l={l} /><div className="bd"><H className="nm"><Link to={'/property/' + l.id}>{l.name}</Link></H><p className="s"><b>{sqft(l.area)}</b><span className="mut"> at {psf(l)} per sq. ft.</span></p><p className="s mut">{l.type} in {l.locality}</p><div className="vf0"><span className="row g6 s">{l.verified ? <Badge>Verified</Badge> : <span className="mut">{free(l)}</span>}</span><Compare l={l} /></div>{foot}</div></article>;
 }
 export function HCard({ l, tag: H = 'h3', sel }: { l: Listing; tag?: 'h2' | 'h3'; sel?: boolean }) {
   const { user } = useStore(), { need } = useGate();
-  return <article className={cx('hc', sel && 'sel')}><div className="im"><Pic src={cover(l)?.src} alt={cover(l)?.alt} /><div className="bs"><Tags l={l} /></div><Save l={l} /></div><div className="bd"><div className="in"><div className="row sp top g8"><div className="f1"><H className="nm"><Link to={'/property/' + l.id}>{l.name}</Link></H><p className="s"><b>{l.type}</b> <span className="mut">in {l.locality}, Chennai</span></p></div>{l.verified && <Badge>Verified</Badge>}</div>
-    <div className="nums"><div><p className="big">{inr(l.rent)}<small> /month</small></p><p className="s mut">{psf(l)} per sq. ft.</p></div><div><p className="big">{sqft(l.area)}</p><p className="s mut">{l.partial ? `Rent from ${sqft(l.minArea)}` : 'Whole space only'}</p></div><div><p className="big">{available(l)}</p><p className="s mut">Available</p></div></div>
-    <div className="row g6 wrap hl">{l.amenities.slice(0, 4).map((a) => <span className="tg" key={a}>{a}</span>)}{l.amenities.length > 4 && <span className="s mut">+{l.amenities.length - 4} more</span>}</div></div>
+  return <article className={cx('hc', sel && 'sel')}><Shot l={l} /><div className="bd"><div className="row sp g8 top"><H className="nm f1"><Link to={'/property/' + l.id}>{l.name}</Link></H>{l.verified && <Badge>Verified</Badge>}</div><p className="s mut">{l.type} in {l.locality}</p>
+    <dl className="fx"><div><dt>Area</dt><dd>{sqft(l.area)}</dd></div><div><dt>Per sq. ft.</dt><dd>{psf(l)}</dd></div><div><dt>Free from</dt><dd>{available(l)}</dd></div></dl>
     <div className="ftr"><Compare l={l} /><span className="f1" />{user?.id === l.owner ? <Btn kind="sec" size="sm" to="/partner/listings">Manage listing</Btn> : <Btn size="sm" onClick={() => need('enquiry', l.id)}>Send enquiry</Btn>}</div></div></article>;
+}
+/** One row that slides sideways. The arrows move it by a screen; touch and the keyboard work as usual. */
+export function Rail({ t, p, to, l = 'See all', children }: { t: string; p?: string; to?: string; l?: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null), [e, setE] = useState({ a: true, b: false });
+  const see = () => { const x = ref.current; if (x) setE({ a: x.scrollLeft < 8, b: x.scrollLeft + x.clientWidth > x.scrollWidth - 8 }); };
+  useEffect(() => { see(); addEventListener('resize', see); return () => removeEventListener('resize', see); }, []);
+  const go = (k: number) => ref.current?.scrollBy({ left: k * ref.current.clientWidth * 0.85, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  return <section className="rail"><div className="row sp g16 sh"><div><h2>{t}</h2>{p && <p className="mut">{p}</p>}</div><div className="row g8">{to && <Link className="link nw tap" to={to}>{l}</Link>}{!(e.a && e.b) && <span className="row g8 arw"><button type="button" className="ib rnd" aria-label={`Back in ${t}`} disabled={e.a} onClick={() => go(-1)}><ArrowLeft size={20} /></button><button type="button" className="ib rnd" aria-label={`More in ${t}`} disabled={e.b} onClick={() => go(1)}><ArrowRight size={20} /></button></span>}</div></div><div className="trk" ref={ref} onScroll={see}>{children}</div></section>;
 }
 export const Mini = ({ l }: { l: Listing }) => <Link to={'/property/' + l.id} className="li mid"><Pic src={cover(l)?.src} className="t72" /><span className="f1"><span className="b s ell blk">{l.name}</span><span className="s mut">{inr(l.rent)} /month, {sqft(l.area)}</span></span></Link>;
 export function CompareBar() {

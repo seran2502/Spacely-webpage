@@ -1,4 +1,4 @@
-# Spacely Web V3
+# Spacely Web V4
 
 One website for three kinds of people: those looking for commercial space (Spacely), those listing it (Spacely Partner), and the Spacely team (administrator). Designed by Seran K.
 
@@ -6,7 +6,7 @@ This is a front-end prototype. Everything you can see works, but the data is sam
 
 ## Try it without installing
 
-Open `spacely-web-preview-v3.html` in a browser. It is delivered next to this project, and `npm run build:single` makes it again. The whole site is in that one file.
+Open `spacely-web-preview-v4.html` in a browser. It is delivered next to this project, and `npm run build:single` makes it again. The whole site is in that one file.
 
 ## Set up the project
 
@@ -20,11 +20,18 @@ npm run build:single   # the one-file preview, in dist-single/index.html
 npm run preview        # opens the built site
 ```
 
-React, TypeScript and Vite. Colours, type and spacing come from the version 2 preview (`src/styles/base.css`), with additions in `src/styles/v3.css`.
+React, TypeScript and Vite. Colours and type are in `src/styles/base.css`, with shared parts in `src/styles/v3.css`. The version 4 look is in `src/styles/v4.css`, which loads last.
+
+## What changed in version 4
+
+- A new look for all three roles: a bold search page, photo-first cards, rows that slide, round categories, quick filters and a floating phone menu. The layout ideas come from food and grocery apps. No other brand's logo, picture or wording is used.
+- A floor plan that shows real size. Each block is 250 sq. ft.
+- Inputs follow the Spacely and Spacely Partner apps: 48 px high, 12 px corners, 16 px side space, a 20 px icon before the value and an orange focus ring.
+- Login, sign-up, enquiry, visit, estimate, support, partner setup and new listing forms start empty. Edit forms still show what was saved.
 
 ## Demo accounts
 
-All of these are made-up people. The login pages also list them, so you can choose one with a click.
+All of these are made-up people. The login pages list some of them under **Demo accounts**. Nothing is filled in for you.
 
 | Who | Email | Role |
 |---|---|---|
@@ -83,7 +90,7 @@ The tests use Playwright, which is not in `package.json` because it downloads a 
 npm install --no-save playwright
 npx playwright install chromium
 npm run test:journeys   # 16 journeys at 1440 and 393 px
-npm run test:screens    # 101 screens at 1440 px, with accessibility rules
+npm run test:screens    # 103 screens at 1440 px, with accessibility rules
 npm run test:controls   # presses every button and opens every link
 ```
 

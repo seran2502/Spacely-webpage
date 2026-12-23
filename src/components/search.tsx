@@ -1,8 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Clock, MapPin, Search } from 'lucide-react';
+import { ChevronDown, Clock, MapPin, Search } from 'lucide-react';
 import { useStore } from '../lib/store';
-import { CATS } from '../lib/seed';
 import { suggest } from '../lib/util';
 import { cx } from './ui';
 /** Text box with suggestions. Arrow keys move through them, Enter opens one, Escape closes the list. */
@@ -17,15 +16,14 @@ export function SearchBox({ value, set, go, placeholder, className, children }: 
 }
 const url = (o: Record<string, string>) => { const p = new URLSearchParams(); for (const k in o) if (o[k]) p.set(k, o[k]); return '/explore' + (p.size ? '?' + p : ''); };
 export function HeadSearch({ q0 = '', t0 = '' }: { q0?: string; t0?: string }) {
-  const { act } = useStore(), nav = useNavigate(), [q, setQ] = useState(q0), [t, setT] = useState(t0);
-  useEffect(() => { setQ(q0); setT(t0); }, [q0, t0]);
-  const go = (x: string) => { if (x.trim()) act.searched(x.trim()); nav(url({ q: x.trim(), t })); };
-  return <form className="hsr" role="search" onSubmit={(e) => { e.preventDefault(); if (!q.trim() && !q0 && t === t0) e.currentTarget.querySelector('input')!.focus(); else go(q); }}><select aria-label="Type of space" value={t} onChange={(e) => setT(e.target.value)}><option value="">All types</option>{CATS.map((c) => <option key={c}>{c}</option>)}</select><SearchBox value={q} set={setQ} go={go} placeholder="Search by area or space name" /><button aria-label="Search"><Search size={22} /></button></form>;
+  const { act } = useStore(), nav = useNavigate(), [q, setQ] = useState(q0);
+  useEffect(() => setQ(q0), [q0]);
+  const go = (x: string) => { if (x.trim()) act.searched(x.trim()); nav(url({ q: x.trim(), t: t0 })); };
+  return <form className="inp hsr" role="search" onSubmit={(e) => { e.preventDefault(); if (!q.trim() && !q0) e.currentTarget.querySelector('input')!.focus(); else go(q); }}><button aria-label="Search"><Search size={20} /></button><SearchBox value={q} set={setQ} go={go} placeholder="Area, type or size" /></form>;
 }
-export function Finder({ extra }: { extra?: ReactNode }) {
-  const { db, act } = useStore(), nav = useNavigate(), [t, setT] = useState(''), [a, setA] = useState(db.area), [q, setQ] = useState('');
+export function Finder() {
+  const { db, act } = useStore(), nav = useNavigate(), [a, setA] = useState(db.area), [q, setQ] = useState('');
   useEffect(() => setA(db.area), [db.area]);
-  const go = (x: string) => { if (x.trim()) act.searched(x.trim()); nav(url({ t, a, q: x.trim() })); };
-  return <form className="finder" role="search" onSubmit={(e) => { e.preventDefault(); go(q); }}><div className="ftabs hs" role="group" aria-label="Type of space">{['', ...db.settings.categories.filter((c) => c.on).map((c) => c.name)].map((c) => <button type="button" key={c} className={t === c ? 'on' : ''} aria-pressed={t === c} onClick={() => setT(c)}>{c || 'All spaces'}</button>)}{extra}</div>
-    <div className="fr"><label className="fa"><MapPin size={20} aria-hidden="true" /><select aria-label="Area" value={a} onChange={(e) => setA(e.target.value)}><option value="">All of Chennai</option>{db.settings.localities.filter((x) => x.on).map((x) => <option key={x.name}>{x.name}</option>)}</select></label><SearchBox className="fq" value={q} set={setQ} go={go} placeholder="Try “Oragadam shed”"><Search size={20} aria-hidden="true" /></SearchBox><button className="btn pri">Search</button></div></form>;
+  const go = (x: string) => { if (x.trim()) act.searched(x.trim()); nav(url({ a, q: x.trim() })); };
+  return <form className="finder" role="search" onSubmit={(e) => { e.preventDefault(); go(q); }}><div className="inp slc fa"><MapPin size={20} aria-hidden="true" /><select aria-label="Area" value={a} onChange={(e) => setA(e.target.value)}><option value="">All of Chennai</option>{db.settings.localities.filter((x) => x.on).map((x) => <option key={x.name}>{x.name}</option>)}</select><ChevronDown size={20} aria-hidden="true" /></div><SearchBox className="inp fq" value={q} set={setQ} go={go} placeholder="Try “Oragadam shed”"><Search size={20} aria-hidden="true" /></SearchBox><button className="btn ink">Search</button></form>;
 }

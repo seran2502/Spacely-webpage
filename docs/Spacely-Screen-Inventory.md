@@ -1,4 +1,4 @@
-# Spacely Web V3: screen inventory
+# Spacely Web V4: screen inventory
 
 Addresses come after `#`, for example `index.html#/explore`. "Opened" in testing means the 103 screen variants used in the width check, which include the most used states below.
 

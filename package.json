@@ -1,9 +1,9 @@
 {
   "name": "spacely-web",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
-  "description": "Spacely Web V3: one website for people who need commercial space, partners who list it, and administrators. Prototype with simulated data.",
+  "description": "Spacely Web V4: one website for people who need commercial space, partners who list it, and administrators. Prototype with simulated data.",
   "author": "Seran K.",
   "scripts": {
     "dev": "vite",
