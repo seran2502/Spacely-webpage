@@ -1,4 +1,4 @@
-# Spacely Web V4
+# Spacely Web V5
 
 One website for three kinds of people: those looking for commercial space (Spacely), those listing it (Spacely Partner), and the Spacely team (administrator). Designed by Seran K.
 
@@ -6,7 +6,7 @@ This is a front-end prototype. Everything you can see works, but the data is sam
 
 ## Try it without installing
 
-Open `spacely-web-preview-v4.html` in a browser. It is delivered next to this project, and `npm run build:single` makes it again. The whole site is in that one file.
+Open `spacely-web-20-versions.html` in a browser. It is delivered next to this project, and `npm run build:single` makes it again. The whole site is in that one file.
 
 ## Set up the project
 
@@ -20,9 +20,42 @@ npm run build:single   # the one-file preview, in dist-single/index.html
 npm run preview        # opens the built site
 ```
 
-React, TypeScript and Vite. Colours and type are in `src/styles/base.css`, with shared parts in `src/styles/v3.css`. The version 4 look is in `src/styles/v4.css`, which loads last.
+React, TypeScript and Vite. Colours and type are in `src/styles/base.css`, with shared parts in `src/styles/v3.css`. The current design is in `src/styles/v4.css`. The 20 versions are in `src/lib/versions.ts` (colours, fonts, corners) and `src/styles/versions.css` (layouts).
 
-## What changed in version 4
+## 20 versions of the design
+
+The site opens in the current design. The dark bar at the top switches the whole site, for all three roles, between that design and 20 others. The page you are on, your login and anything typed stay as they are, and the browser remembers your choice.
+
+| No. | Version | Look |
+|---|---|---|
+| 1 | Plain | Minimalist black on white |
+| 2 | Ledger | Green rent register with ruled rows |
+| 3 | Blueprint | Working drawing in blue and white |
+| 4 | Night yard | Dark, with yard-light amber |
+| 5 | Kolam | Red oxide floor and white kolam lines |
+| 6 | Marina | Sea green, with the map first |
+| 7 | Signboard | Painted shop board in yellow, blue and red |
+| 8 | Concrete | Raw grey, heavy type and thick lines |
+| 9 | Magazine | Printed page in plum, with a cover photo |
+| 10 | Soft | Raised and pressed shapes in cool grey |
+| 11 | Glass | Clear panels over photos and morning blue |
+| 12 | Swiss | Red poster, strict grid and very large type |
+| 13 | Midnight | Quiet navy with ice blue |
+| 14 | Tiles | Everything in blocks, olive and sky |
+| 15 | Lemon | Lemon and slate, close to the newest app look |
+| 16 | Manifest | Cardboard and white shipping labels |
+| 17 | Desktop | Old computer windows on teal |
+| 18 | Garden | Deep green, marigold and big curves |
+| 19 | Aubergine | Dark purple-brown, thin capitals, tall photos |
+| 20 | Pop | Pink and cobalt with thick outlines |
+
+- `?v=7` in the address opens version 7. Put it before the `#`, such as `/?v=7#/explore`.
+- `?bar=0` hides the version bar, for screenshots or a presentation: `/?v=7&bar=0#/`.
+- **To keep one version:** in `src/lib/versions.ts` change the final `return 0` in `start` to its number, and remove `<VersionBar />` from `src/components/shells.tsx`.
+- `node tools/versions-png.cjs --out=folder` saves 16 PNG screens of every version, one folder each. Run `npm run build:single` first.
+- The fonts are free to use under the SIL Open Font License. See `src/assets/fonts/OFL.txt`.
+
+## What the current design has
 
 - A new look for all three roles: a bold search page, photo-first cards, rows that slide, round categories, quick filters and a floating phone menu. The layout ideas come from food and grocery apps. No other brand's logo, picture or wording is used.
 - A floor plan that shows real size. Each block is 250 sq. ft.
@@ -91,10 +124,11 @@ npm install --no-save playwright
 npx playwright install chromium
 npm run test:journeys   # 16 journeys at 1440 and 393 px
 npm run test:screens    # 103 screens at 1440 px, with accessibility rules
+npm run test:versions   # the version switch at 1440 and 393 px
 npm run test:controls   # presses every button and opens every link
 ```
 
-For other widths: `node tests/screens.cjs --axe --w=1920,768,320`. Results are in `docs/Spacely-UX-Audit.md`.
+To test one version, add `--base="file:///full/path/dist-single/index.html?v=7&bar=0"`. For other widths: `node tests/screens.cjs --axe --w=1920,768,320`. Results are in `docs/Spacely-UX-Audit.md`.
 
 ## Add the missing photos
 
@@ -107,5 +141,5 @@ For other widths: `node tests/screens.cjs --axe --w=1920,768,320`. Results are i
 - Data stays in one browser. Two people on two devices do not see each other's changes.
 - Terms, privacy, refund and guideline pages are drafts and need a legal review.
 - Tested in Chromium only. Not tested in Safari or Firefox, on real phones, or with people who use a screen reader.
-- The one-file preview is about 2.8 MB because it holds every photo and font. Use the normal build for hosting.
+- The one-file preview is about 4 MB because it holds every photo and font. Use the normal build for hosting.
 - Page addresses with `#` are not good for search engines. A live site would need normal addresses.

@@ -6,6 +6,8 @@ import { here, setWant, useGate } from '../lib/gate';
 import { matches } from '../lib/util';
 import { CompareBar } from './cards';
 import { Dialogs } from './dialogs';
+import { VersionBar } from './versionbar';
+import { showBar } from '../lib/versions';
 import { HeadSearch } from './search';
 import { Avatar, Btn, Illo, Logo, Menu, Modal, cx } from './ui';
 
@@ -14,7 +16,7 @@ const TITLES: [RegExp, string][] = [[/^\/$/, 'Find space that fits your business
 export function Root() {
   const { toasts, closeToast, online, setOnline, toast } = useStore(), loc = useLocation(), first = useRef(true);
   useEffect(() => { const h = document.querySelector('h1')?.textContent; const t = h || TITLES.find(([r]) => r.test(loc.pathname))?.[1]; document.title = t ? `${t} | Spacely` : 'Spacely'; if (first.current) { first.current = false; return; } (document.getElementById('main') as HTMLElement)?.focus({ preventScroll: true }); }, [loc.pathname]);
-  return <><a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
+  return <><a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>{showBar && <VersionBar />}
     {!online && <div className="offb" role="alert"><WifiOff size={18} aria-hidden="true" /><span>You are offline. You can look around, but nothing can be sent.</span><button type="button" className="link2" onClick={() => { if (navigator.onLine) { setOnline(true); toast('You are back online.'); } else toast('Still offline. Check your Wi-Fi or mobile data.', undefined, true); }}><RefreshCw size={16} aria-hidden="true" />Try again</button></div>}
     <Outlet /><Dialogs /><div className="toasts" role="status" aria-live="polite">{toasts.map((t) => <div key={t.id} className={cx('tst', t.bad && 'bad')}><span className="f1">{t.text}</span>{t.undo && <button type="button" onClick={() => { t.undo!(); closeToast(t.id); }}>Undo</button>}</div>)}</div><ScrollRestoration /></>;
 }

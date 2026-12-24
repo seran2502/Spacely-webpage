@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Check, FileCheck, Plus } from 'lucide-react';
 import { useStore } from '../lib/store';
 import { useGate } from '../lib/gate';
-import { img } from '../lib/images';
+import { art, img } from '../lib/images';
+import { useVersion, type Section } from '../lib/versions';
 import type { Category, DB } from '../lib/types';
 import { cover, inr, num, plural, promoted, slug, sqft } from '../lib/util';
 import { Rail, VCard } from '../components/cards';
-import { Finder } from '../components/search';
 import { SpaceMap } from '../components/map';
-import { SiteHead } from '../components/shells';
-import { BLOCK, Btn, Floor, Illo, Logo, Pic, Seal } from '../components/ui';
+import { HeroFor } from '../components/heroes';
+import { BLOCK, Btn, CatIcon, Floor, Illo, Logo, Pic, Seal } from '../components/ui';
 
 const STAND: Record<Category, string> = { Warehouse: 'ambattur-warehouse/3-interior-2', 'Storage space': 'padi-storage-unit/1-exterior', 'Office space': 'perungudi-office/2-interior', 'Parking space': 'omr-covered-parking/2-interior', 'Industrial shed': 'avadi-industrial-shed/1-exterior', 'Commercial space': 'guindy-commercial-space/1-exterior' };
 /** Uses images/categories/<name>.webp when it exists, otherwise a sample property photo of the same type. */
@@ -18,7 +18,7 @@ export const catPic = (c: Category) => img('categories/' + slug(c)) || img('prop
 export const heroPic = () => img('hero/landing-hero') || img('properties/ambattur-warehouse/5-access');
 export const live = (db: DB) => db.listings.filter((l) => l.status === 'Live');
 export const H = ({ t, p, to, l }: { t: string; p?: string; to?: string; l?: string }) => <div className="row sp g16 sh"><div><h2>{t}</h2>{p && <p className="mut">{p}</p>}</div>{to && <Link className="link nw tap" to={to}>{l || 'See all'}</Link>}</div>;
-export function Tiles() { const { db } = useStore(), ls = live(db); return <div className="tiles">{db.settings.categories.filter((c) => c.on).map(({ name: c }) => <Link key={c} to={'/explore?t=' + encodeURIComponent(c)}><span className="tx1"><span className="b">{c}</span><span className="s mut">{plural(ls.filter((l) => l.type === c).length, 'space')}</span></span><Pic src={catPic(c)} /></Link>)}</div>; }
+export function Tiles() { const { db } = useStore(), ls = live(db); return <div className="tiles">{db.settings.categories.filter((c) => c.on).map(({ name: c }) => <Link key={c} to={'/explore?t=' + encodeURIComponent(c)}><span className="tx1"><span className="b">{c}</span><span className="s mut">{plural(ls.filter((l) => l.type === c).length, 'space')}</span></span><Pic src={catPic(c)} /><CatIcon c={c} /></Link>)}</div>; }
 /** Pick a size and see it on the floor plan, with the spaces that have that much room. */
 export function SizePick() {
   const { db } = useStore(), [n, set] = useState(2000), c = live(db).filter((l) => l.area >= n).length;
@@ -48,21 +48,23 @@ function AreaMap() {
   return <section className="nite"><div className="w"><div><h2 className="hx">Rents around Chennai</h2><p className="lead">Every price on the map is the rent for a month. Choose one to see the space.</p><div className="row g8 wrap" role="group" aria-label="Area">{['', ...as].map((x) => <button type="button" key={x} className={x === a ? 'on' : ''} aria-pressed={x === a} onClick={() => { setA(x); setOn(''); }}>{x || 'All areas'}</button>)}</div>{cur ? <Link to={'/property/' + cur.id} className="pickd"><Pic src={cover(cur)?.src} className="t72" /><span className="f1"><span className="b blk">{cur.name}</span><span className="s">{inr(cur.rent)} a month, {sqft(cur.area)}</span></span><ArrowRight size={20} aria-hidden="true" /></Link> : <Btn to={'/explore?view=map' + (a ? '&a=' + encodeURIComponent(a) : '')} kind="sec">Open the full map</Btn>}</div><SpaceMap items={ls.filter((l) => !a || l.locality === a)} on={on} pick={setOn} h={460} /></div></section>;
 }
 export function Landing() {
-  const { db } = useStore(), { need } = useGate(), [side, setSide] = useState(0), ls = live(db), feat = [...ls].sort((a, b) => +promoted(db, b.id) - +promoted(db, a.id) || +b.verified - +a.verified || b.saves - a.saves).slice(0, 7), rec = [...ls].sort((a, b) => b.published - a.published).slice(0, 7);
-  return <><div className="ban"><SiteHead hero /><div className="w"><div className="b1"><h1>Find space that fits your business</h1><p>Warehouses, storage, offices and parking around Chennai, direct from the people who run them.</p><Finder /></div><SizePick /></div></div>
-    <div className="w lift"><h2 className="sr">What are you looking for?</h2><Tiles /></div>
-    <div className="w"><Rail t="Featured spaces" p="Promoted and verified listings come first" to="/explore">{feat.map((l) => <VCard key={l.id} l={l} />)}</Rail></div>
-    <AreaMap />
-    <div className="w"><Rail t="Just added" to="/explore?sort=new">{rec.map((l) => <VCard key={l.id} l={l} />)}</Rail>
-      <section className="howx"><div className="row sp g16 wrap"><h2>How Spacely works</h2><div className="seg" role="group" aria-label="How it works for">{HOW.map(([t], i) => <button type="button" key={t} className={side === i ? 'on' : ''} aria-pressed={side === i} onClick={() => setSide(i)}>{t}</button>)}</div></div><Steps i={side} /></section>
-      <section className="promo"><div><p style={{ marginBottom: 16 }}><Logo h={24} sub="Partner" /></p><h2 className="hx">Put your empty space to work</h2><p className="lead">List a warehouse, a floor, a yard or a few parking bays. Enquiries, visits and messages stay in one place, and you decide who to rent to.</p><div className="row g8 wrap"><Btn onClick={() => need('list')}>List your space free</Btn><Btn kind="sec" to="/for-partners">See how it works</Btn></div></div><img src={img('marketing/owner-listing') || img('illustrations/role-partner')} alt="" loading="lazy" /></section>
-      <section className="s1 split"><div><h2>What we check, and what we don’t</h2><p className="mut">Every listing is reviewed before it shows in search. Owners can also ask for a paper check, which adds the Verified badge.</p></div><ul className="ben">{[[<FileCheck size={24} />, 'Every listing', 'Clear photos, a real address and complete details.'], [<Seal s={24} />, 'Verified listings', 'Owner identity and property papers, compared by a person on our team.'], [<BadgeCheck size={24} />, 'Still up to you', 'Visit the space and read the agreement before you pay anyone.']].map(([i, a, b]) => <li key={a as string}>{i}<div><p className="b">{a}</p><p className="s mut">{b}</p></div></li>)}</ul></section>
-      <section className="s1" id="pricing"><H t="Pricing for partners" p="Looking for space is always free." /><Plans /></section>
-      <section className="s1 faqs"><H t="Common questions" to="/faq" l="All questions" /><Faqs list={[FAQ[0], FAQ[1], FAQ[2], FAQ[5], FAQ[7]]} /></section></div></>;
+  const { db } = useStore(), { need } = useGate(), v = useVersion(), [side, setSide] = useState(0), ls = live(db), feat = [...ls].sort((a, b) => +promoted(db, b.id) - +promoted(db, a.id) || +b.verified - +a.verified || b.saves - a.saves).slice(0, 7), rec = [...ls].sort((a, b) => b.published - a.published).slice(0, 7);
+  const part: Record<Section, ReactNode> = {
+    cats: <div className="w lift"><h2 className="sr">What are you looking for?</h2><Tiles /></div>,
+    feat: <div className="w"><Rail t="Featured spaces" p="Promoted and verified listings come first" to="/explore">{feat.map((l) => <VCard key={l.id} l={l} />)}</Rail></div>,
+    map: <AreaMap />,
+    new: <div className="w"><Rail t="Just added" to="/explore?sort=new">{rec.map((l) => <VCard key={l.id} l={l} />)}</Rail></div>,
+    how: <div className="w"><section className="howx"><div className="row sp g16 wrap"><h2>How Spacely works</h2><div className="seg" role="group" aria-label="How it works for">{HOW.map(([t], i) => <button type="button" key={t} className={side === i ? 'on' : ''} aria-pressed={side === i} onClick={() => setSide(i)}>{t}</button>)}</div></div><Steps i={side} /></section></div>,
+    promo: <div className="w"><section className="promo"><div><p style={{ marginBottom: 16 }}><Logo h={24} sub="Partner" /></p><h2 className="hx">Put your empty space to work</h2><p className="lead">List a warehouse, a floor, a yard or a few parking bays. Enquiries, visits and messages stay in one place, and you decide who to rent to.</p><div className="row g8 wrap"><Btn onClick={() => need('list')}>List your space free</Btn><Btn kind="sec" to="/for-partners">See how it works</Btn></div></div><img src={img('marketing/owner-listing') || art('role-partner', v.c)} alt="" loading="lazy" /></section></div>,
+    checks: <div className="w"><section className="s1 split"><div><h2>What we check, and what we don’t</h2><p className="mut">Every listing is reviewed before it shows in search. Owners can also ask for a paper check, which adds the Verified badge.</p></div><ul className="ben">{[[<FileCheck size={24} />, 'Every listing', 'Clear photos, a real address and complete details.'], [<Seal s={24} />, 'Verified listings', 'Owner identity and property papers, compared by a person on our team.'], [<BadgeCheck size={24} />, 'Still up to you', 'Visit the space and read the agreement before you pay anyone.']].map(([i, a, b]) => <li key={a as string}>{i}<div><p className="b">{a}</p><p className="s mut">{b}</p></div></li>)}</ul></section></div>,
+    price: <div className="w"><section className="s1" id="pricing"><H t="Pricing for partners" p="Looking for space is always free." /><Plans /></section></div>,
+    faq: <div className="w"><section className="s1 faqs"><H t="Common questions" to="/faq" l="All questions" /><Faqs list={[FAQ[0], FAQ[1], FAQ[2], FAQ[5], FAQ[7]]} /></section></div>,
+  };
+  return <><HeroFor v={v} />{v.order.map((k) => <Fragment key={k}>{part[k]}</Fragment>)}</>;
 }
 export function ForPartners() {
-  const { need } = useGate();
-  return <><section className="pt"><div className="w"><div><p style={{ marginBottom: 16 }}><Logo h={24} sub="Partner" /></p><h1 className="hx">List your space and choose who rents it</h1><p className="mut lead">For owners, brokers and property managers around Chennai.</p><Btn onClick={() => need('list')}>List your space free</Btn></div><img src={img('marketing/owner-listing') || img('illustrations/role-partner')} alt="" /></div></section>
+  const { need } = useGate(), v = useVersion();
+  return <><section className="pt"><div className="w"><div><p style={{ marginBottom: 16 }}><Logo h={24} sub="Partner" /></p><h1 className="hx">List your space and choose who rents it</h1><p className="mut lead">For owners, brokers and property managers around Chennai.</p><Btn onClick={() => need('list')}>List your space free</Btn></div><img src={img('marketing/owner-listing') || art('role-partner', v.c)} alt="" /></div></section>
     <div className="w"><section className="s1"><H t="What you get" /><div className="grid3">{[['Direct enquiries', 'You see the business, the area they need, the dates and their message before you reply.'], ['Visits without phone tag', 'People pick from free times. You confirm, or suggest another.'], ['Rent part of it', 'Set the smallest area you will rent, and let several small businesses share a large building.'], ['Control over availability', 'Pause a listing or change the date it is free in two taps.'], ['No commission', 'Rent is paid straight to you. We only charge if you choose verification or a boost.'], ['Plain numbers', 'Views, saves and enquiries for each listing, so you can see what works.']].map(([a, b]) => <div key={a} className="pl0"><h3>{a}</h3><p className="mut">{b}</p></div>)}</div></section></div>
     <section className="band"><div className="w"><H t="How listing works" /><How side={1} /></div></section><div className="w"><section className="s1"><H t="Pricing" /><Plans /></section><section className="faqs" style={{ paddingBottom: 56 }}><H t="Questions from partners" to="/faq" l="All questions" /><Faqs list={FAQ.filter((x) => x[0] === 'Listing a space')} /></section></div></>;
 }

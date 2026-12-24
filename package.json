@@ -1,6 +1,6 @@
 {
   "name": "spacely-web",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": true,
   "type": "module",
   "description": "Spacely Web V4: one website for people who need commercial space, partners who list it, and administrators. Prototype with simulated data.",
@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test:journeys": "npm run build:single && node tests/journeys.cjs --w=1440 && node tests/journeys.cjs --w=393",
     "test:screens": "npm run build:single && node tests/screens.cjs --axe",
+    "test:versions": "npm run build:single && node tests/versions.cjs --w=1440 && node tests/versions.cjs --w=393",
     "test:controls": "npm run build:single && node tests/controls.cjs"
   },
   "dependencies": {

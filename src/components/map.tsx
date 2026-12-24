@@ -16,9 +16,9 @@ export function SpaceMap({ items, on, pick, pin, setPin, h = 420, me }: { items?
   const move = (dx: number, dy: number) => pin && setPin?.([Math.min(B.n, Math.max(B.s, pin[0] - dy * 0.004)), Math.min(B.e, Math.max(B.w, pin[1] + dx * 0.004))]);
   return <div className="map" style={{ height: h }} role="group" aria-label="Drawn map of Chennai">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" onClick={(e) => { if (!setPin) return; const r = e.currentTarget.getBoundingClientRect(); setPin([B.n - ((e.clientY - r.top) / r.height) * (B.n - B.s), B.w + ((e.clientX - r.left) / r.width) * (B.e - B.w)]); }}>
-      <rect width="100" height="100" fill="#F3F0EB" /><path d="M100 0H95L93 18 90 34 88 52 86 70 83 100H100Z" fill="#E3E9EC" />
-      <ellipse cx="66" cy="8" rx="5" ry="4" fill="#E3E9EC" /><ellipse cx="45" cy="38" rx="4" ry="3" fill="#E3E9EC" />
-      {ROADS.map((r, i) => <polyline key={i} points={line(r)} fill="none" stroke="#DAD1C6" strokeWidth="5" vectorEffect="non-scaling-stroke" />)}{ROADS.map((r, i) => <polyline key={'w' + i} points={line(r)} fill="none" stroke="#fff" strokeWidth="3" vectorEffect="non-scaling-stroke" />)}
+      <rect width="100" height="100" style={{ fill: 'var(--m0)' }} /><path d="M100 0H95L93 18 90 34 88 52 86 70 83 100H100Z" style={{ fill: 'var(--m1)' }} />
+      <ellipse cx="66" cy="8" rx="5" ry="4" style={{ fill: 'var(--m1)' }} /><ellipse cx="45" cy="38" rx="4" ry="3" style={{ fill: 'var(--m1)' }} />
+      {ROADS.map((r, i) => <polyline key={i} points={line(r)} fill="none" style={{ stroke: 'var(--m2)' }} strokeWidth="5" vectorEffect="non-scaling-stroke" />)}{ROADS.map((r, i) => <polyline key={'w' + i} points={line(r)} fill="none" style={{ stroke: 'var(--m3)' }} strokeWidth="3" vectorEffect="non-scaling-stroke" />)}
     </svg>
     {LAB.map(([t, a, o]) => { const p = xy([a, o]); return <span key={t} className="mlab" aria-hidden="true" style={{ left: `${Math.min(Math.max(p.x, 15), 86)}%`, top: `${p.y}%` }}>{t}</span>; })}
     {me && <span className="mme" style={{ left: `${xy(me).x}%`, top: `${xy(me).y}%` }} title="Your chosen area" />}

@@ -2,7 +2,7 @@
 // node tests/screens.cjs --w=1440,393 [--shot=dir] [--axe] [--only=text] [--base=url]
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const fs = require('fs'), path = require('path');
-const arg = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
+const arg = Object.fromEntries(process.argv.slice(2).map((a) => { const i = a.indexOf('='); return i < 0 ? [a.slice(2), true] : [a.slice(2, i), a.slice(i + 1)]; }));
 const base = arg.base || 'file://' + path.resolve(__dirname, '../dist-single/index.html');
 const H = (w) => (w >= 1000 ? 900 : w > 700 ? 1024 : w === 320 ? 568 : w <= 375 ? 720 : 852);
 const pick = (db) => {

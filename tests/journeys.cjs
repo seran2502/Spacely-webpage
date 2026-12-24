@@ -2,7 +2,7 @@
 // node tests/journeys.cjs [--only=5,6] [--w=1440] [--base=url]
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const path = require('path'), fs = require('fs');
-const arg = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')));
+const arg = Object.fromEntries(process.argv.slice(2).map((a) => { const i = a.indexOf('='); return i < 0 ? [a.slice(2), true] : [a.slice(2, i), a.slice(i + 1)]; }));
 const base = arg.base || 'file://' + path.resolve(__dirname, '../dist-single/index.html'), W = +(arg.w || 1440), fx = (f) => path.resolve(__dirname, 'fixtures', f);
 let ctx, errs = [];
 const page = async () => { const p = await ctx.newPage(); p.setDefaultTimeout(6000); p.on('pageerror', (e) => errs.push('Page error: ' + e.message)); p.on('console', (m) => m.type() === 'error' && errs.push('Console: ' + m.text())); await p.goto(base); await p.waitForSelector('h1'); return p; };

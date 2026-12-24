@@ -1,9 +1,11 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider, createHashRouter, type RouteObject } from 'react-router-dom';
+import './styles/fonts.css';
 import './styles/base.css';
 import './styles/v3.css';
 import './styles/v4.css';
+import './styles/versions.css';
 import { StoreProvider } from './lib/store';
 import { AdminShell, NeedUser, Partner, Root, Site } from './components/shells';
 import * as A from './pages/auth';

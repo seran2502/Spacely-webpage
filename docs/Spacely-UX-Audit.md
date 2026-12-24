@@ -118,3 +118,18 @@ Automatic accessibility rules find only part of all possible problems. This is n
 - Usability with real customers or partners
 - Deployment on Vercel, because nothing is published without approval
 - Security. Login, payments and administrator access are simulated
+
+## The 20 versions, 24 December 2026
+
+The results above are for the current design before the version switch was added. These were run after it.
+
+| Check | How | Result |
+|---|---|---|
+| Version switch | 11 checks at 1440 and 393 px: page, typed text and login stay, choice survives a refresh, keyboard close, every version differs | Passed |
+| Current design unchanged | Six pages compared with the V4 preview, at 1440 and 393 px | Same layout. Some lines and labels differ by a shade too small to see |
+| Journeys, current design | All 16, at 1440 and 393 px | Passed |
+| Journeys, versions 7 and 13 at 1440 px, 6 and 17 at 393 px | All 16 in each | Passed |
+| Accessibility rules | axe, levels A and AA, on 103 screens in each of the 20 versions, at 1440 and 393 px | No violations |
+| Sideways scrolling, missing photos, console errors | The same screens, and also at 768 and 360 px | None |
+
+Not tested for each version: every journey, every button, and the other widths. Safari, Firefox, real phones and screen readers are still not tested.

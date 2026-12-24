@@ -2,12 +2,14 @@ import { cloneElement, useEffect, useId, useRef, useState, type ButtonHTMLAttrib
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { AlertCircle, CalendarDays, ChevronDown, LockKeyhole, ArrowUpDown, Building2, Camera, Check, ChevronLeft, ChevronRight, CircleParking, Droplets, Eye, EyeOff, Factory, FireExtinguisher, ImageOff, Info, Loader2, Package, Plug, ShieldCheck, Snowflake, Store, Toilet, Truck, Users, Warehouse, X, Zap, Clock, Forklift, Rows3, ShoppingCart, Umbrella, type LucideIcon } from 'lucide-react';
-import { img } from '../lib/images';
+import { art } from '../lib/images';
+import { useVersion } from '../lib/versions';
 import { avatar, initials, parse, todayIso } from '../lib/util';
 import type { Category } from '../lib/types';
 import logoSvg from '../assets/images/brand/logo.svg?raw';
 
 export const CAT_ICON: Record<Category, LucideIcon> = { Warehouse, 'Storage space': Package, 'Office space': Building2, 'Parking space': CircleParking, 'Industrial shed': Factory, 'Commercial space': Store };
+export const CatIcon = ({ c }: { c: Category }) => { const I = CAT_ICON[c]; return <I size={26} strokeWidth={1.75} className="cic" aria-hidden="true" />; };
 export const AM_ICON: Record<string, LucideIcon> = { Security: ShieldCheck, CCTV: Camera, Parking: CircleParking, 'Power supply': Plug, 'Water supply': Droplets, 'Loading access': Forklift, 'Truck access': Truck, 'Fire safety': FireExtinguisher, Washroom: Toilet, 'Power backup': Zap, 'Three-phase power': Zap, 'Pallet racks': Rows3, Trolleys: ShoppingCart, '24×7 access': Clock, 'Goods lift': ArrowUpDown, Lift: ArrowUpDown, 'Air conditioning': Snowflake, 'Meeting room': Users, 'EV charging': Plug, 'Covered bays': Umbrella, Crane: Forklift, 'Street facing': Store };
 const cx = (...a: (string | number | bigint | false | undefined | null)[]) => a.filter(Boolean).join(' ');
 
@@ -16,7 +18,7 @@ export function Logo({ h = 26, sub }: { h?: number; sub?: string }) {
   return <span className="row g8"><span role="img" aria-label="Spacely" className="logo" style={{ height: h }} dangerouslySetInnerHTML={{ __html: svgOnly }} />{sub && <span className="mut m logosub" style={{ fontSize: Math.round(h * 0.6), lineHeight: 1, marginTop: 3 }}>{sub}</span>}</span>;
 }
 const PTS = Array.from({ length: 24 }, (_, i) => { const a = (Math.PI * i) / 12 - Math.PI / 2, r = i % 2 ? 9.2 : 11; return `${(12 + r * Math.cos(a)).toFixed(2)},${(12 + r * Math.sin(a)).toFixed(2)}`; }).join(' ');
-export const Seal = ({ s = 14 }: { s?: number }) => <svg width={s} height={s} viewBox="0 0 24 24" aria-hidden="true"><polygon points={PTS} fill="#256B2A" stroke="#256B2A" strokeWidth="2" strokeLinejoin="round" /><path d="m7.8 12.3 2.8 2.7 5.6-5.8" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+export const Seal = ({ s = 14 }: { s?: number }) => <svg width={s} height={s} viewBox="0 0 24 24" aria-hidden="true"><polygon points={PTS} style={{ fill: 'var(--ok)', stroke: 'var(--ok)' }} strokeWidth="2" strokeLinejoin="round" /><path d="m7.8 12.3 2.8 2.7 5.6-5.8" fill="none" style={{ stroke: 'var(--onok)' }} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 const TONE: Record<string, string[]> = {
   ok: ['Live', 'Available now', 'Confirmed', 'Accepted', 'Approved', 'Active', 'Completed', 'Contact verified', 'Successful', 'Resolved', 'Refunded'],
   wa: ['Requested', 'Pending', 'Under review', 'Awaiting response', 'In review', 'In progress', 'More information needed', 'Normal'],
@@ -59,7 +61,7 @@ export function Pic({ src, alt = '', className, eager }: { src?: string; alt?: s
 export const Avatar = ({ u, s = 40 }: { u?: { id: string; name: string; photo?: boolean }; s?: number }) => { const a = avatar(u); return <span className="av" style={{ width: s, height: s, backgroundImage: a ? `url("${a}")` : undefined, fontSize: s * 0.35 }} aria-hidden="true" data-i={a ? undefined : initials(u?.name || '?')} />; };
 export const KV = ({ rows }: { rows: [ReactNode, ReactNode][] }) => <dl>{rows.map(([a, b], i) => <div className="kv" key={i}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>;
 export const Note = ({ children, bad }: { children: ReactNode; bad?: boolean }) => <p className={cx('note', bad && 'nbad')}><Info size={18} aria-hidden="true" /><span>{children}</span></p>;
-export const Illo = ({ name, h = 140 }: { name: string; h?: number }) => { const s = img('illustrations/' + name); return s ? <img src={s} alt="" height={h} className="illo" style={{ height: h }} /> : null; };
+export const Illo = ({ name, h = 140 }: { name: string; h?: number }) => { const s = art(name, useVersion().c); return s ? <img src={s} alt="" height={h} className="illo" style={{ height: h }} /> : null; };
 export const Empty = ({ art, title, text, children }: { art: string; title: string; text: string; children?: ReactNode }) => <div className="empty"><Illo name={art} /><h2 className="h4">{title}</h2><p className="mut">{text}</p>{children && <div className="row g8 wrap" style={{ justifyContent: 'center' }}>{children}</div>}</div>;
 export const Tabs = ({ list, on, set, label }: { list: [string, number?][]; on: string; set: (s: string) => void; label: string }) => <div className="tabs in hs" role="group" aria-label={label}>{list.map(([t, n]) => <button type="button" key={t} className={t === on ? 'on' : ''} aria-pressed={t === on} onClick={() => set(t)}>{t}{n !== undefined && <span className="mut">{n}</span>}</button>)}</div>;
 export function Pager({ page, pages, set }: { page: number; pages: number; set: (n: number) => void }) { if (pages < 2) return null; return <nav className="row sp g12 pgr" aria-label="Pages"><Btn kind="sec" size="sm" icon={ChevronLeft} disabled={page < 2} onClick={() => set(page - 1)}>Previous</Btn><span className="s">Page {page} of {pages}</span><Btn kind="sec" size="sm" disabled={page >= pages} onClick={() => set(page + 1)}>Next<ChevronRight size={18} aria-hidden="true" /></Btn></nav>; }
