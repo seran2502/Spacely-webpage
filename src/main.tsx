@@ -6,6 +6,7 @@ import './styles/base.css';
 import './styles/v3.css';
 import './styles/v4.css';
 import './styles/versions.css';
+import './styles/versions2.css';
 import { StoreProvider } from './lib/store';
 import { AdminShell, NeedUser, Partner, Root, Site } from './components/shells';
 import * as A from './pages/auth';

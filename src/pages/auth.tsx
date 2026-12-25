@@ -35,6 +35,14 @@ const LOGIN: Record<number, [string, string]> = {
   14: ['guindy-commercial-space/1-exterior', 'red-hills-storage/2-interior'],
   18: ['oragadam-industrial-shed/1-exterior', 'ambattur-warehouse/1-exterior'],
   19: ['t-nagar-shop-front/1-exterior', 'porur-business-office/2-interior'],
+  24: ['ambattur-warehouse/3-interior-2', 'padi-storage-unit/1-exterior'],
+  27: ['guindy-commercial-space/1-exterior', 't-nagar-shop-front/1-exterior'],
+  30: ['madhavaram-warehouse-bay/1-exterior', 'omr-covered-parking/2-interior'],
+  34: ['velachery-commercial-parking/2-interior', 'perungudi-office/2-interior'],
+  35: ['perungudi-office/2-interior', 'guindy-commercial-space/1-exterior'],
+  36: ['sriperumbudur-logistics-warehouse/2-interior', 'velachery-commercial-parking/2-interior'],
+  37: ['oragadam-industrial-shed/1-exterior', 'madhavaram-truck-parking/1-exterior'],
+  40: ['porur-business-office/2-interior', 'ambattur-warehouse/1-exterior'],
 };
 function Frame({ art, title, text, children, back, side = true, who = getSide() || 'seeker' }: { who?: Who; art: string; title: string; text?: ReactNode; children: ReactNode; back?: () => void; side?: boolean }) {
   const v = useVersion(), photo = v.login === 'photo' && (LOGIN[v.n] ?? LOGIN[6])[who === 'partner' ? 1 : 0];

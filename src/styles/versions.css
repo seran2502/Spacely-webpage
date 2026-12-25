@@ -1,4 +1,4 @@
-/* The 20 versions. Colours, fonts and corners come from src/lib/versions.ts as variables. This file holds the layouts.
+/* Versions 1 to 20. Colours, fonts and corners come from src/lib/versions.ts as variables. This file holds the layouts.
    The attributes sit on <html>: data-v is the number, the others name the layout of one part. The current design (0) sets none of them. */
 
 /* ---------- version bar: the same in every version, so it never looks like part of the design ---------- */
@@ -7,7 +7,7 @@
 .vgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.vgr button{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;width:100%;height:100%;padding:8px 8px 12px;border:1px solid var(--line);border-radius:var(--r1);background:var(--card)}.vgr button:hover{border-color:var(--t2)}.vgr .on{outline:2px solid var(--pri)}.vgr img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:var(--rs,8px);margin-bottom:8px;border:1px solid var(--line)}
 @media(max-width:760px){.vba{display:none}.vbn{flex:1;max-width:260px}.vgr{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 
-/* ---------- shared by all 20 ---------- */
+/* ---------- shared by all versions ---------- */
 html[data-v]{background:var(--page)}.cic{display:none}.prl{font-size:14px;line-height:20px}.prl .big{font-size:22px;line-height:28px}
 [data-v] :is(h1,h2,h3,.num,.big,.h3x,.lift .tiles .b){font-weight:var(--hw);letter-spacing:var(--hls)}[data-v] .h4{letter-spacing:-.01em}
 [data-v] .inp:not(.hsr):not(.bad){border-color:color-mix(in srgb,var(--t2) 60%,var(--card))}[data-v] .inp:focus-within:not(.bad){border-color:var(--pri)}

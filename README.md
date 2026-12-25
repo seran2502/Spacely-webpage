@@ -1,4 +1,4 @@
-# Spacely Web V5
+# Spacely Web V6
 
 One website for three kinds of people: those looking for commercial space (Spacely), those listing it (Spacely Partner), and the Spacely team (administrator). Designed by Seran K.
 
@@ -6,7 +6,7 @@ This is a front-end prototype. Everything you can see works, but the data is sam
 
 ## Try it without installing
 
-Open `spacely-web-20-versions.html` in a browser. It is delivered next to this project, and `npm run build:single` makes it again. The whole site is in that one file.
+Open `spacely-web-45-versions.html` in a browser. It is delivered next to this project, and `npm run build:single` makes it again. The whole site is in that one file.
 
 ## Set up the project
 
@@ -20,11 +20,11 @@ npm run build:single   # the one-file preview, in dist-single/index.html
 npm run preview        # opens the built site
 ```
 
-React, TypeScript and Vite. Colours and type are in `src/styles/base.css`, with shared parts in `src/styles/v3.css`. The current design is in `src/styles/v4.css`. The 20 versions are in `src/lib/versions.ts` (colours, fonts, corners) and `src/styles/versions.css` (layouts).
+React, TypeScript and Vite. Colours and type are in `src/styles/base.css`, with shared parts in `src/styles/v3.css`. The current design is in `src/styles/v4.css`. Versions 1 to 20 are in `src/lib/versions.ts` (colours, fonts, corners) and `src/styles/versions.css` (layouts). Versions 21 to 45 are in `src/lib/versions2.ts` and `src/styles/versions2.css`, with their page tops in `src/components/heroes2.tsx` and their menus in `src/components/menus.tsx`.
 
-## 20 versions of the design
+## 45 versions of the design
 
-The site opens in the current design. The dark bar at the top switches the whole site, for all three roles, between that design and 20 others. The page you are on, your login and anything typed stay as they are, and the browser remembers your choice.
+The site opens in the current design. The dark bar at the top switches the whole site, for all three roles, between that design and 45 others. The page you are on, your login and anything typed stay as they are, and the browser remembers your choice.
 
 | No. | Version | Look |
 |---|---|---|
@@ -48,6 +48,92 @@ The site opens in the current design. The dark bar at the top switches the whole
 | 18 | Garden | Deep green, marigold and big curves |
 | 19 | Aubergine | Dark purple-brown, thin capitals, tall photos |
 | 20 | Pop | Pink and cobalt with thick outlines |
+| 21 | Material | Material Design: tonal surfaces, a filtered list and a bottom bar |
+| 22 | Flat | Flat design: solid colour, no shadows, shelves like an online shop |
+| 23 | Clay | Claymorphism: soft puffy shapes and a carousel, like a food app |
+| 24 | Instrument | Skeuomorphism: leather, brass and a dial you turn, like a car dashboard |
+| 25 | Guide | Futuristic: thin silver interface that asks questions, like an assistant |
+| 26 | Street | Illustrated: a drawn street where each building is a type of space |
+| 27 | Bazaar | Maximalist: a crowded wall of photos, pattern and loud colour |
+| 28 | Rocket | Retro-futuristic: a 1960s travel poster in teal and orange |
+| 29 | Bauhaus | Bauhaus: circle, square and triangle in red, blue and yellow |
+| 30 | Memphis | Memphis: squiggles and clashing pastels, with spaces as posts in a feed |
+| 31 | Dusk | Gradient: evening sky colours and a rent calculator, like a finance app |
+| 32 | One ink | Monochromatic: one violet in every shade, in columns like a bank statement |
+| 33 | Blocks | 3D: a yard of blocks you can turn, each as tall as its floor area |
+| 34 | Liquid glass | Liquid glass: clear lenses over a photo, laid out like a message thread |
+| 35 | Depth | Spatial: map, search and photo float as separate windows |
+| 36 | Immersive | Immersive: one photo fills the screen, like a film service |
+| 37 | Motion | Motion: a moving reel and swipe between pages, like a fitness app |
+| 38 | Front page | Typography: a newspaper front page in condensed capitals and columns |
+| 39 | Modules | Modular: move, hide and bring back blocks, like a work tool |
+| 40 | Corporate | Corporate: navy, plain facts and a side menu, like a company site |
+| 41 | Playful | Playful: round, bright and three quick questions, like a booking app |
+| 42 | Quest | Gamified: four steps with progress and chunky buttons, like a game |
+| 43 | Neon grid | Cyberpunk: black, warning yellow and cut corners, with switches like a smart home |
+| 44 | Data room | Data-driven: charts first, fixed-width numbers, like an analytics tool |
+| 45 | Plain words | Human-centred: big readable text and full sentences, like a health service |
+
+### Where each style, layout and menu type is
+
+| UI style | Version | UI style | Version |
+|---|---|---|---|
+| Minimalist | 1 | Gradient | 31 |
+| Material Design | 21 | Monochromatic | 32 |
+| Flat | 22 | Dark mode | 4, 13 |
+| Neumorphism | 10 | Light mode | 1, 6 |
+| Glassmorphism | 11 | Soft UI | 10 |
+| Brutalism | 8 | 3D | 33 |
+| Neo-Brutalism | 20 | Liquid Glass | 34 |
+| Bento | 14 | Spatial | 35 |
+| Claymorphism | 23 | Immersive | 36 |
+| Skeuomorphism | 24 | Motion-driven | 37 |
+| Futuristic | 25 | Typography-driven | 38 |
+| Illustration-driven | 26 | Card-based | 3, 14 |
+| Editorial | 9 | Modular | 39 |
+| Maximalist | 27 | Corporate | 40 |
+| Retro | 17 | Luxury | 19 |
+| Retro-Futuristic | 28 | Playful | 41 |
+| Swiss Style | 12 | Gamified | 42 |
+| Bauhaus | 29 | Cyberpunk | 43 |
+| Memphis | 30 | Data-driven | 44 |
+| Organic | 18 | Human-centered | 45 |
+
+| Layout | Version | Layout | Version |
+|---|---|---|---|
+| Card-based | 3, 14 | Split-view | 35 |
+| Grid-based | 22 | Full-screen | 36 |
+| List-based | 2, 21 | Map-based | 6, 13 |
+| Feed-based | 30 | Conversational | 25, 34 |
+| Bento grid | 14, 17 | Carousel | 23, 37 |
+| Dashboard | 44 | Wizard-based | 41 |
+| Masonry | 27 | Single-column | 26, 30 |
+| Asymmetric | 29 | Multi-column | 32, 38 |
+
+| Navigation | Version | Navigation | Version |
+|---|---|---|---|
+| Bottom | 21, 28 | Gesture-based | 37 |
+| Floating | 23, 34, 41 | Hierarchical | 24, 33 |
+| Top | 25, 27, 31, 38 | Hub-and-spoke | 26, 42 |
+| Tab | 22, 30, 32, 44 | Full-screen | 29, 36 |
+| Drawer | 39, 40, 43 | Contextual | 35, 45 |
+
+Every version is still the same commercial space marketplace. Each of 21 to 45 borrows one pattern from another kind of product:
+
+| Product type | Version | Product type | Version | Product type | Version |
+|---|---|---|---|---|---|
+| Productivity | 21 | Fintech | 31 | SaaS | 39 |
+| E-commerce | 22 | Banking | 32 | Enterprise | 40 |
+| Food delivery | 23 | Logistics | 33 | Booking | 41 |
+| Automotive | 24 | Messaging | 34 | Gaming | 42 |
+| AI assistant | 25 | Real estate | 35 | Smart home | 43 |
+| Educational | 26 | Entertainment | 36 | Analytics | 44 |
+| Marketplace | 27 | Fitness | 37 | Healthcare | 45 |
+| Travel | 28 | News and media | 38 | | |
+| Portfolio | 29 | | | | |
+| Social media | 30 | | | | |
+
+The space guide in 25 and 34 is a set of fixed questions answered from the sample listings. It is not a live AI.
 
 - `?v=7` in the address opens version 7. Put it before the `#`, such as `/?v=7#/explore`.
 - `?bar=0` hides the version bar, for screenshots or a presentation: `/?v=7&bar=0#/`.
@@ -125,6 +211,7 @@ npx playwright install chromium
 npm run test:journeys   # 16 journeys at 1440 and 393 px
 npm run test:screens    # 103 screens at 1440 px, with accessibility rules
 npm run test:versions   # the version switch at 1440 and 393 px
+npm run test:tops       # the page tops and menus of versions 21 to 45
 npm run test:controls   # presses every button and opens every link
 ```
 
@@ -141,5 +228,5 @@ To test one version, add `--base="file:///full/path/dist-single/index.html?v=7&b
 - Data stays in one browser. Two people on two devices do not see each other's changes.
 - Terms, privacy, refund and guideline pages are drafts and need a legal review.
 - Tested in Chromium only. Not tested in Safari or Firefox, on real phones, or with people who use a screen reader.
-- The one-file preview is about 4 MB because it holds every photo and font. Use the normal build for hosting.
+- The one-file preview is about 5 MB because it holds every photo and font. Use the normal build for hosting.
 - Page addresses with `#` are not good for search engines. A live site would need normal addresses.

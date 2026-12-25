@@ -1,9 +1,9 @@
-// Saves PNG screens of every version, one folder per version. node tools/versions-png.cjs --out=dir [--v=1-20] [--scale=2]
+// Saves PNG screens of every version, one folder per version. node tools/versions-png.cjs --out=dir [--v=1-45] [--scale=2]
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const fs = require('fs'), path = require('path');
 const arg = Object.fromEntries(process.argv.slice(2).map((a) => { const i = a.indexOf('='); return i < 0 ? [a.slice(2), true] : [a.slice(2, i), a.slice(i + 1)]; }));
 const base = 'file://' + path.resolve(__dirname, '../dist-single/index.html'), out = arg.out || 'versions-png';
-const [from, to] = String(arg.v || '1-20').split('-').map(Number);
+const [from, to] = String(arg.v || '1-45').split('-').map(Number);
 // name, route, who is logged in, phone, whole page
 const SHOTS = [
   ['01-home-page', '/', 0, 0, 1], ['02-search', '/explore'], ['03-search-map', '/explore?view=map'], ['04-space-details', '/property/ambattur-warehouse'], ['05-spacely-login', '/login'], ['06-seeker-home', '/home', 'seeker'],

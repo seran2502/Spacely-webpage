@@ -1,5 +1,5 @@
 The fonts in this folder are cut-down copies (Latin letters and the rupee sign) of these families. Each belongs to its own project authors:
-Archivo, Baloo 2, Barlow, Barlow Condensed, Bricolage Grotesque, DM Sans, Figtree, Hanken Grotesk, Hind, IBM Plex Sans, Instrument Sans, Inter Tight, Khand, Libre Franklin, Manrope, Marcellus, Mulish, Newsreader, Nunito, Outfit, Poppins, Rubik, Space Mono, Work Sans.
+Abril Fatface, Albert Sans, Archivo, Atkinson Hyperlegible Next, Baloo 2, Barlow, Barlow Condensed, Big Shoulders, Bowlby One, Bricolage Grotesque, Chakra Petch, DM Sans, Figtree, Fredoka, Gabarito, Geist, Hanken Grotesk, Hind, IBM Plex Sans, Instrument Sans, Inter Tight, JetBrains Mono, Jost, Khand, League Gothic, Lexend, Libre Franklin, Lilita One, Manrope, Marcellus, Mulish, Newsreader, Nunito, Onest, Oswald, Outfit, Plus Jakarta Sans, Poppins, Quicksand, Righteous, Roboto Flex, Rubik, Schibsted Grotesk, Sora, Source Sans 3, Space Mono, Unbounded, Work Sans.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

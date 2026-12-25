@@ -9,7 +9,7 @@ import { setWant, here } from '../lib/gate';
 import { HCard } from '../components/cards';
 import { SpaceMap } from '../components/map';
 import { Btn, Empty, Modal, Note, Pic, Sel, Tick, Txt, CatIcon, cx } from '../components/ui';
-import { useVersion } from '../lib/versions';
+import { onMap, useVersion } from '../lib/versions';
 import { catPic, live } from './public';
 
 const SORT: [string, string][] = [['', 'Recommended'], ['low', 'Lowest rent'], ['high', 'Highest rent'], ['big', 'Largest area'], ['new', 'Recently added'], ['near', 'Nearest']];
@@ -50,10 +50,10 @@ function chipsOf(p: URLSearchParams) {
 export function Explore() {
   const { db, user, act, open, toast } = useStore(), [p, setP] = useSearchParams(), [m, setM] = useState(false), [on, setOn] = useState(''), refs = useRef<Record<string, HTMLElement | null>>({});
   const put = (o: Record<string, string>) => setP((x) => { const n = new URLSearchParams(x); for (const k in o) o[k] ? n.set(k, o[k]) : n.delete(k); if (!('n' in o)) n.delete('n'); return n; }, { replace: true, preventScrollReset: true });
-  const key = p.toString(), list = useMemo(() => filterSpaces(db, p, user?.need.type), [key, db, user]), chips = chipsOf(p), map = p.get('view') === 'map', page = useVersion().cols === 4 ? 8 : 6, shown = Math.min(Number(p.get('n')) || page, list.length), me = db.geo || GEO[db.area];
+  const key = p.toString(), list = useMemo(() => filterSpaces(db, p, user?.need.type), [key, db, user]), chips = chipsOf(p), ver = useVersion(), map = onMap(p, ver), page = ver.cols === 4 ? 8 : 6, shown = Math.min(Number(p.get('n')) || page, list.length), me = db.geo || GEO[db.area];
   const fkey = KEYS.map((k) => p.get(k)).join('|') + p.get('sort'), [sk, setSk] = useState(false), first = useRef(true);
   useEffect(() => { if (first.current) { first.current = false; return; } setSk(true); const t = setTimeout(() => setSk(false), 180); return () => clearTimeout(t); }, [fkey]);
-  const clear = () => setP(new URLSearchParams(map ? 'view=map' : ''), { replace: true });
+  const clear = () => setP(new URLSearchParams(map ? 'view=map' : p.get('view') ? 'view=list' : ''), { replace: true });
   const t = csvOf(p, 't'), a = csvOf(p, 'a'), title = `${t.length === 1 ? t[0] : 'Commercial space'} for rent in ${a.length === 1 ? a[0] : 'Chennai'}`;
   const save = () => { if (!user) { setWant({ path: here() }); open({ kind: 'auth' }); return; } const s = new URLSearchParams(p); s.delete('n'); s.delete('view'); const query = s.toString(); if (db.savedSearches[user.id]?.some((x) => x.query === query)) return toast('You already saved this search.'); act.update((d) => { (d.savedSearches[user.id] ??= []).unshift({ id: uid('s'), name: chips.map((c) => c[0]).join(', '), query, at: Date.now() }); }); toast('Search saved. Find it in Account.'); };
   const pick = (id: string) => { setOn(id); refs.current[id]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
@@ -64,7 +64,7 @@ export function Explore() {
     <h1 className="rh"><span aria-live="polite">{plural(list.length, 'result')}</span><span className="rh2">{title}</span></h1></div>
     <div className="qbar"><div className="w"><div className="qk"><button type="button" className={cx('chip', chips.length > 0 && 'cnt1')} onClick={() => setM(true)}><SlidersHorizontal size={16} aria-hidden="true" />Filters{chips.length > 0 && ` (${chips.length})`}</button><label className="chip srt"><ArrowUpDown size={16} aria-hidden="true" /><select aria-label="Sort by" value={p.get('sort') || ''} onChange={(e) => { put({ sort: e.target.value }); if (e.target.value === 'near' && !me) open({ kind: 'where' }); }}>{SORT.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select><ChevronDown size={16} aria-hidden="true" /></label>
       {quick.map(([l, k, v]) => { const y = p.get(k) === v; return <button type="button" key={l} className={cx('chip', y && 'on')} aria-pressed={y} onClick={() => put({ [k]: y ? '' : v })}>{l}</button>; })}</div>
-      <div className="seg vsg" role="group" aria-label="View">{([['', 'List', LayoutGrid], ['map', 'Map', MapIcon]] as const).map(([v, l, I]) => <button type="button" key={l} className={map === !!v ? 'on' : ''} aria-pressed={map === !!v} onClick={() => put({ view: v })}><I size={16} aria-hidden="true" />{l}</button>)}</div></div></div>
+      <div className="seg vsg" role="group" aria-label="View">{([['', 'List', LayoutGrid], ['map', 'Map', MapIcon]] as const).map(([v, l, I]) => <button type="button" key={l} className={map === !!v ? 'on' : ''} aria-pressed={map === !!v} onClick={() => put({ view: v || (ver.list === 'split' ? 'list' : '') })}><I size={16} aria-hidden="true" />{l}</button>)}</div></div></div>
     <div className="w">{p.get('sort') === 'near' && <p className="s mut mb12">{me ? <>Sorted by distance from {db.geo ? 'your location' : db.area}. </> : <>Choose an area to sort by distance. </>}<button type="button" className="link" onClick={() => open({ kind: 'where' })}>{me ? 'Change' : 'Choose area'}</button></p>}
       {chips.length > 0 && <div className="row g8 wrap mb16" role="group" aria-label="Filters in use">{chips.map(([l, k, v]) => <button type="button" className="chip" key={k + l} aria-label={`Remove filter ${l}`} onClick={() => put({ [k]: v })}>{l}<X size={14} aria-hidden="true" /></button>)}<button type="button" className="link s tap" onClick={clear}>Clear all</button><button type="button" className="link2 s" onClick={save}><Bookmark size={16} aria-hidden="true" />Save search</button></div>}
       {map ? (list.length ? <div className="mpv"><SpaceMap items={list} on={on} pick={pick} h={600} me={me} /><div className="mpl">{list.map((l) => <div key={l.id} ref={(e) => { refs.current[l.id] = e; }} onMouseEnter={() => setOn(l.id)} onFocus={() => setOn(l.id)}><HCard l={l} tag="h2" sel={on === l.id} /></div>)}</div></div> : <div className="card">{none}</div>)

@@ -3,21 +3,16 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '../lib/store';
 import { img } from '../lib/images';
-import type { Listing } from '../lib/types';
 import { useVersion, type Hero, type Version } from '../lib/versions';
-import { available, cover, inr, plural, sqft } from '../lib/util';
+import { available, inr, plural, sqft } from '../lib/util';
 import { SizePick, catPic, live } from '../pages/public';
-import { Finder } from './search';
+import { Shot, Words, pick, useLive } from './heroparts';
+import { MORE } from './heroes2';
 import { SpaceMap } from './map';
 import { SiteHead } from './shells';
 import { Pic } from './ui';
 
 // The top of the landing page. Every version shows the same words, search and live spaces, laid out in its own way.
-const Words = ({ children }: { children?: ReactNode }) => <div className="b1"><h1>Find space that fits your business</h1><p>Warehouses, storage, offices and parking around Chennai, direct from the people who run them.</p><Finder />{children}</div>;
-const useLive = () => { const { db } = useStore(); return live(db); };
-const pick = (ls: Listing[], ids: string[]) => ids.map((id) => ls.find((l) => l.id === id)).filter((l): l is Listing => !!l);
-/** A photo of a space, with its name and rent. */
-const Shot = ({ l, className }: { l: Listing; className?: string }) => <Link to={'/property/' + l.id} className={'hsh ' + (className || '')}><Pic src={cover(l)?.src} eager /><span className="hcp"><b>{l.name}</b><span>{inr(l.rent)} a month</span></span></Link>;
 function Kinds() { const { db } = useStore(), ls = live(db); return <ul className="hkd">{db.settings.categories.filter((c) => c.on).map(({ name }) => <li key={name}><Link to={'/explore?t=' + encodeURIComponent(name)}><span>{name}</span><span className="num">{ls.filter((l) => l.type === name).length}</span></Link></li>)}</ul>; }
 
 function Type() { return <><Words /><Kinds /></>; }
@@ -50,9 +45,9 @@ function KolamArt({ n = 13 }: { n?: number }) {
 const Kolam = () => <><KolamArt /><Words /><KolamArt /></>;
 function Sign() { return <div className="sgn"><Words /><Kinds /></div>; }
 
-const PARTS: Record<Exclude<Hero, 'floor'>, () => ReactNode> = { type: Type, register: Register, photo: Photo, split: Split, map: MapHero, mosaic: Mosaic, cover: Cover, bento: Bento, kolam: Kolam, sign: Sign };
+const PARTS: Record<Exclude<Hero, 'floor'>, () => ReactNode> = { type: Type, register: Register, photo: Photo, split: Split, map: MapHero, mosaic: Mosaic, cover: Cover, bento: Bento, kolam: Kolam, sign: Sign, ...MORE };
 export function HeroFor({ v }: { v: Version }) {
   if (v.hero === 'floor') return <div className="ban"><SiteHead hero /><div className="w"><Words /><SizePick /></div></div>;
   const P = PARTS[v.hero];
-  return <div className={'ban hz hz-' + v.hero}>{v.hero === 'photo' && <Pic src={img('hero/landing-hero') || (v.n === 19 ? img('properties/sriperumbudur-logistics-warehouse/2-interior') : catPic(v.dark ? 'Warehouse' : 'Office space'))} className="hbg" eager />}<SiteHead hero /><div className="w hzw"><P /></div></div>;
+  return <div className={'ban hz hz-' + v.hero}>{(v.hero === 'photo' || v.back) && <Pic src={v.back ? img('properties/' + v.back) : img('hero/landing-hero') || (v.n === 19 ? img('properties/sriperumbudur-logistics-warehouse/2-interior') : catPic(v.dark ? 'Warehouse' : 'Office space'))} className="hbg" eager />}<SiteHead hero /><div className="w hzw"><P /></div></div>;
 }

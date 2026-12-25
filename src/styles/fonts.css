@@ -1,4 +1,4 @@
-/* Fonts for the 20 versions. Each one is cut down to the letters this site uses, and the browser only loads the ones the chosen version needs. All are under the SIL Open Font License. */
+/* Fonts for the 45 versions. Each one is cut down to the letters this site uses, and the browser only loads the ones the chosen version needs. All are under the SIL Open Font License. */
 @font-face{font-family:"Instrument Sans";font-weight:400 700;src:url(../assets/fonts/instrument-sans-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
 @font-face{font-family:"IBM Plex Sans";font-weight:100 700;src:url(../assets/fonts/ibm-plex-sans-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
 @font-face{font-family:"IBM Plex Sans";font-weight:100 700;src:url(../assets/fonts/ibm-plex-sans-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
@@ -40,3 +40,42 @@
 @font-face{font-family:"Space Mono";font-weight:700;src:url(../assets/fonts/space-mono-700.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
 @font-face{font-family:"Space Mono";font-weight:700;src:url(../assets/fonts/space-mono-700-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
 @font-face{font-family:"Marcellus";font-weight:400;src:url(../assets/fonts/marcellus-400.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Roboto Flex";font-weight:100 1000;src:url(../assets/fonts/roboto-flex-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Roboto Flex";font-weight:100 1000;src:url(../assets/fonts/roboto-flex-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Fredoka";font-weight:300 700;src:url(../assets/fonts/fredoka-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Quicksand";font-weight:300 700;src:url(../assets/fonts/quicksand-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Quicksand";font-weight:300 700;src:url(../assets/fonts/quicksand-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Jost";font-weight:100 900;src:url(../assets/fonts/jost-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Sora";font-weight:100 800;src:url(../assets/fonts/sora-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;src:url(../assets/fonts/plus-jakarta-sans-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;src:url(../assets/fonts/plus-jakarta-sans-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Lexend";font-weight:100 900;src:url(../assets/fonts/lexend-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Lexend";font-weight:100 900;src:url(../assets/fonts/lexend-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;src:url(../assets/fonts/schibsted-grotesk-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;src:url(../assets/fonts/schibsted-grotesk-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Albert Sans";font-weight:100 900;src:url(../assets/fonts/albert-sans-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Albert Sans";font-weight:100 900;src:url(../assets/fonts/albert-sans-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Onest";font-weight:100 900;src:url(../assets/fonts/onest-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Unbounded";font-weight:200 900;src:url(../assets/fonts/unbounded-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Unbounded";font-weight:200 900;src:url(../assets/fonts/unbounded-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Big Shoulders";font-weight:100 900;src:url(../assets/fonts/big-shoulders-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Big Shoulders";font-weight:100 900;src:url(../assets/fonts/big-shoulders-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Source Sans 3";font-weight:200 900;src:url(../assets/fonts/source-sans-3-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Source Sans 3";font-weight:200 900;src:url(../assets/fonts/source-sans-3-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:200 800;src:url(../assets/fonts/atkinson-hyperlegible-next-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:200 800;src:url(../assets/fonts/atkinson-hyperlegible-next-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Gabarito";font-weight:400 900;src:url(../assets/fonts/gabarito-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Geist";font-weight:100 900;src:url(../assets/fonts/geist-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Geist";font-weight:100 900;src:url(../assets/fonts/geist-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;src:url(../assets/fonts/jetbrains-mono-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Oswald";font-weight:200 700;src:url(../assets/fonts/oswald-wght.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Oswald";font-weight:200 700;src:url(../assets/fonts/oswald-wght-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Righteous";font-weight:400;src:url(../assets/fonts/righteous-400.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Chakra Petch";font-weight:500;src:url(../assets/fonts/chakra-petch-500.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Chakra Petch";font-weight:500;src:url(../assets/fonts/chakra-petch-500-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Chakra Petch";font-weight:700;src:url(../assets/fonts/chakra-petch-700.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Chakra Petch";font-weight:700;src:url(../assets/fonts/chakra-petch-700-rupee.woff2) format("woff2");font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"Abril Fatface";font-weight:400;src:url(../assets/fonts/abril-fatface-400.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Lilita One";font-weight:400;src:url(../assets/fonts/lilita-one-400.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"Bowlby One";font-weight:400;src:url(../assets/fonts/bowlby-one-400.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}
+@font-face{font-family:"League Gothic";font-weight:400;src:url(../assets/fonts/league-gothic-400.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2026}

@@ -1,19 +1,26 @@
 import { useSyncExternalStore } from 'react';
 
-// The 20 versions of the design, and the current one (number 0). Pages, data and rules are the same in all of them.
+import { MORE } from './versions2';
+
+// The 45 versions of the design, and the current one (number 0). Versions 1 to 20 are here, 21 to 45 are in versions2.ts. Pages, data and rules are the same in all of them.
 // A version is colours, fonts and corner sizes (applied as CSS variables) plus a choice of layout for each part of the page.
-export type Hero = 'floor' | 'type' | 'register' | 'photo' | 'split' | 'map' | 'mosaic' | 'cover' | 'bento' | 'kolam' | 'sign';
+export type Hero = 'floor' | 'type' | 'register' | 'photo' | 'split' | 'map' | 'mosaic' | 'cover' | 'bento' | 'kolam' | 'sign'
+  | 'list' | 'shop' | 'carousel' | 'dial' | 'chat' | 'street' | 'wall' | 'poster' | 'feed' | 'calc' | 'areas' | 'blocks' | 'panes' | 'full' | 'reel' | 'front' | 'modules' | 'corp' | 'wizard' | 'quest' | 'panel' | 'dash' | 'help';
 /** Where the price sits and how the photo is cut. */
 export type Card = 'over' | 'under' | 'boxed' | 'row' | 'tall' | 'label';
 export type Cats = 'tiles' | 'circles' | 'icons' | 'text' | 'pills' | 'blocks';
-/** The menu in the partner and administrator pages: dark column, light column, tabs on top, or narrow icon column. */
-export type Nav = 'side' | 'line' | 'top' | 'rail';
+/** The menu in the partner and administrator pages: dark column, light column, tabs on top, narrow icon column, or behind a menu button. */
+export type Nav = 'side' | 'line' | 'top' | 'rail' | 'drawer';
+/** How people move around the public and seeker pages. Left out: links in the header. See components/menus.tsx. */
+export type MenuKind = 'dock' | 'float' | 'tab' | 'drawer' | 'full' | 'gesture' | 'crumb' | 'hub' | 'context';
+/** How search results are laid out. Left out: a grid. */
+export type Results = 'rows' | 'feed' | 'masonry' | 'carousel' | 'asym' | 'split';
 export type Head = 'base' | 'pill' | 'centre' | 'block';
 /** Photos on a space page: a wall, one wide photo over a strip, one row, or photos beside the facts. */
 export type Gallery = 'wall' | 'wide' | 'film' | 'side';
 export type Section = 'cats' | 'feat' | 'map' | 'new' | 'how' | 'promo' | 'checks' | 'price' | 'faq';
 interface Colours { page: string; card?: string; bg: string; surf: string; line: string; line2: string; ink: string; t2: string; t3?: string; o: string; ono: string; pri: string; onpri?: string; prih: string; tint: string; apr: string; hero: string; onhero: string; pan: string; onpan?: string; pan2: string; pan3: string; nt: string; sel?: string; onsel?: string }
-export interface Version { n: number; name: string; look: string; dark?: boolean; head: string; body: string; hw?: number; hls?: string; r: [number, number, number]; c: Colours; hero: Hero; card: Card; cats: Cats; nav: Nav; bar: Head; cols: 2 | 3 | 4; gal: Gallery; login: 'art' | 'photo' | 'plain'; order: Section[]; x?: Record<string, string> }
+export interface Version { n: number; name: string; look: string; dark?: boolean; head: string; body: string; hw?: number; hls?: string; r: [number, number, number]; c: Colours; hero: Hero; card: Card; cats: Cats; nav: Nav; bar: Head; cols: 2 | 3 | 4; gal: Gallery; login: 'art' | 'photo' | 'plain'; order: Section[]; menu?: MenuKind; list?: Results; /** Photo behind the whole top of the landing page. */ back?: string; x?: Record<string, string> }
 const DM = '"DM Sans",system-ui,sans-serif';
 export const V0 = { n: 0, name: 'Current design', look: 'Bold orange, photo first', hero: 'floor', card: 'over', cats: 'tiles', nav: 'side', bar: 'base', cols: 3, gal: 'wall', login: 'art', order: ['cats', 'feat', 'map', 'new', 'how', 'promo', 'checks', 'price', 'faq'] } as unknown as Version;
 
@@ -58,6 +65,7 @@ export const VERSIONS: Version[] = [
     c: { page: '#1C0F1E', card: '#27172A', bg: '#221324', surf: '#33203A', line: '#432C4A', line2: '#80638A', ink: '#F6ECF3', t2: '#CDB8CB', o: '#EFC09E', ono: '#27120A', pri: '#EFC09E', onpri: '#27120A', prih: '#F7D6BD', tint: '#3D2737', apr: '#6E4A4C', hero: '#1C0F1E', onhero: '#FFFFFF', pan: '#2C1930', pan2: '#3B2441', pan3: '#4D3254', nt: '#CDB8CB', sel: '#F6ECF3', onsel: '#1C0F1E' } },
   { n: 20, name: 'Pop', look: 'Pink and cobalt with thick outlines', head: 'Rubik', body: 'Rubik', hw: 800, hls: '-.03em', r: [12, 18, 24], hero: 'floor', card: 'boxed', cats: 'blocks', nav: 'side', bar: 'base', cols: 3, gal: 'wall', login: 'art', order: ['cats', 'feat', 'promo', 'how', 'new', 'map', 'checks', 'price', 'faq'],
     c: { page: '#FFFFFF', bg: '#F7F5FF', surf: '#EFEBFF', line: '#17103D', line2: '#17103D', ink: '#17103D', t2: '#4D4675', o: '#FF7DB4', ono: '#17103D', pri: '#2F3BE0', prih: '#222CB8', tint: '#FFE6F1', apr: '#FFC2DC', hero: '#FF7DB4', onhero: '#17103D', pan: '#17103D', pan2: '#2B2260', pan3: '#40357F', nt: '#D3CCF5' }, x: { fl0: '#2B2260', fl1: '#17103D', fl2: '#40357F', fla: '#FFFFFF', flb: '#7C85FF', flc: '#2F3BE0' } },
+  ...MORE,
 ];
 export const byN = (n: number) => VERSIONS[n - 1] || V0;
 
@@ -80,8 +88,8 @@ const start = () => { const u = new URLSearchParams(location.search).get('v'); i
 export const showBar = new URLSearchParams(location.search).get('bar') !== '0';
 let now = start();
 function paint() {
-  const v = byN(now), h = document.documentElement, set: Record<string, string | undefined> = now ? { v: String(v.n), name: v.name.toLowerCase().replace(/ /g, '-'), hero: v.hero, card: v.card, cats: v.cats, nav: v.nav, bar: v.bar, cols: String(v.cols), gal: v.gal, login: v.login, dark: v.dark ? '1' : undefined, sq: v.r[2] < 6 ? '1' : undefined } : {};
-  for (const k of ['v', 'name', 'hero', 'card', 'cats', 'nav', 'bar', 'cols', 'gal', 'login', 'dark', 'sq']) if (set[k]) h.dataset[k] = set[k]; else delete h.dataset[k];
+  const v = byN(now), h = document.documentElement, set: Record<string, string | undefined> = now ? { v: String(v.n), name: v.name.toLowerCase().replace(/ /g, '-'), hero: v.hero, card: v.card, cats: v.cats, nav: v.nav, bar: v.bar, cols: String(v.cols), gal: v.gal, login: v.login, menu: v.menu, list: v.list, dark: v.dark ? '1' : undefined, sq: v.r[2] < 6 ? '1' : undefined } : {};
+  for (const k of ['v', 'name', 'hero', 'card', 'cats', 'nav', 'bar', 'cols', 'gal', 'login', 'menu', 'list', 'dark', 'sq']) if (set[k]) h.dataset[k] = set[k]; else delete h.dataset[k];
   h.removeAttribute('style'); if (now) { const t = tokens(v); for (const k in t) h.style.setProperty(k, t[k]); h.style.colorScheme = v.dark ? 'dark' : 'light'; }
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', now ? v.c.page : '#FAFAF7');
 }
@@ -92,3 +100,5 @@ export function setVersion(n: number) {
   subs.forEach((f) => f());
 }
 export const useVersion = () => byN(useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => now));
+/** Split view opens search with the list and the map side by side, where there is room for both. */
+export const onMap = (q: URLSearchParams, v: Version) => q.get('view') === 'map' || (!q.get('view') && v.list === 'split' && innerWidth > 1100);

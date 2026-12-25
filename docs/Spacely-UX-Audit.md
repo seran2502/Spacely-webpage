@@ -1,6 +1,6 @@
-# Spacely Web V4: UX audit
+# Spacely Web V6: UX audit
 
-What was wrong in the version 2 preview or came up while building version 3, what was done, and how it was tested. Last checked 23 December 2026.
+What was wrong in the version 2 preview or came up while building version 3, what was done, and how it was tested. Last checked 25 December 2026.
 
 **Status words:** *Tested* means a script or a check on screen covered the fix. *Not tested* means no check was made.
 
@@ -133,3 +133,20 @@ The results above are for the current design before the version switch was added
 | Sideways scrolling, missing photos, console errors | The same screens, and also at 768 and 360 px | None |
 
 Not tested for each version: every journey, every button, and the other widths. Safari, Firefox, real phones and screen readers are still not tested.
+
+## Versions 21 to 45, 25 December 2026
+
+| Check | How | Result |
+|---|---|---|
+| Version switch | The same 11 checks, now over all 46 designs, at 1440 and 393 px | Passed |
+| New page tops and menus | `tests/tops.cjs` uses each control at the top of the landing page and each menu type, at 1440 and 393 px | Passed |
+| Journeys | All 16 in versions 21, 29, 35 and 40 at 1440 px, 23 and 45 at 393 px, and the current design at both | Two failed on the first run and passed when run again, see below. The rest passed |
+| Accessibility rules | axe, levels A and AA, on 103 screens in each of 21 to 45, at 1440 and 393 px | No violations, after one false report, see below |
+| Sideways scrolling | Seven main pages of 21 to 45 at 1200, 1024, 768 and 360 px, and all 103 screens at 1440 and 393 px | None |
+| Versions 1 to 20 | 320 saved screens compared with the earlier ones, and axe on 103 screens each at 1440 px | One changed text size in Tiles and Desktop, put back. Otherwise only dates differ |
+
+- **Journey 4, version 35:** the Compare button was hidden in the list beside the map. Fixed.
+- **Journey 8, version 23:** a wait ran out once, with several tests running together. It passed when run again. No fault was found.
+- **Accessibility, version 34 at 1440 px:** the rent labels on the seeker home page were reported because their photos had not loaded yet. Checked again with the photos loaded: no violations.
+
+Not tested for each version: every journey, every button and the other widths. Safari, Firefox, real phones and screen readers are still not tested.
