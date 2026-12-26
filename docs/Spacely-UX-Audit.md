@@ -1,4 +1,4 @@
-# Spacely Web V6: UX audit
+# Spacely Web V7: UX audit
 
 What was wrong in the version 2 preview or came up while building version 3, what was done, and how it was tested. Last checked 25 December 2026.
 
@@ -150,3 +150,20 @@ Not tested for each version: every journey, every button, and the other widths. 
 - **Accessibility, version 34 at 1440 px:** the rent labels on the seeker home page were reported because their photos had not loaded yet. Checked again with the photos loaded: no violations.
 
 Not tested for each version: every journey, every button and the other widths. Safari, Firefox, real phones and screen readers are still not tested.
+
+## Bento, the design the site opens in, 26 December 2026
+
+"Current design" in the sections above means the first design, now at `?v=0`.
+
+| Check | How | Result |
+|---|---|---|
+| Journeys | All 16 in Bento at 1440 and 393 px, and in the first design at 1440 px | Passed |
+| Version switch | `tests/versions.cjs` at 1440 and 393 px, changed to expect Bento first | Passed |
+| Accessibility rules | axe, levels A and AA, on 103 screens at 1440, 1200, 900, 768, 393 and 360 px | No violations |
+| Sideways scrolling, missing photos, console errors | The same screens | None |
+| Buttons and links | 1,092 buttons pressed and 250 links opened at 1440 px | No broken links. Three buttons on the partner overview were reported, see below |
+| Other versions unchanged | Position, size and colour of every element on seven pages, in the first design and versions 4, 7, 13, 17, 21, 26, 34, 39 and 45, at 1440 and 393 px, compared with the last commit | No differences |
+
+- **Reported buttons:** the phone menu button, which is hidden at 1440 px, and two chart bars. In a separate check the first bar showed its value when pressed.
+
+Not tested: Safari, Firefox, real phones and screen readers.

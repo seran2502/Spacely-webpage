@@ -10,6 +10,7 @@ import { cover, inr, num, plural, promoted, slug, sqft } from '../lib/util';
 import { Rail, VCard } from '../components/cards';
 import { SpaceMap } from '../components/map';
 import { HeroFor } from '../components/heroes';
+import { BentoLanding } from '../components/bento';
 import { Hub } from '../components/menus';
 import { BLOCK, Btn, CatIcon, Floor, Illo, Logo, Pic, Seal } from '../components/ui';
 
@@ -61,6 +62,7 @@ export function Landing() {
     price: <div className="w"><section className="s1" id="pricing"><H t="Pricing for partners" p="Looking for space is always free." /><Plans /></section></div>,
     faq: <div className="w"><section className="s1 faqs"><H t="Common questions" to="/faq" l="All questions" /><Faqs list={[FAQ[0], FAQ[1], FAQ[2], FAQ[5], FAQ[7]]} /></section></div>,
   };
+  if (v.bento) return <><HeroFor v={v} /><BentoLanding /></>;
   return <><HeroFor v={v} />{v.menu === 'hub' && <Hub />}{v.order.map((k) => <Fragment key={k}>{part[k]}</Fragment>)}</>;
 }
 export function ForPartners() {

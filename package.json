@@ -1,6 +1,6 @@
 {
   "name": "spacely-web",
-  "version": "6.0.0",
+  "version": "7.0.0",
   "private": true,
   "type": "module",
   "description": "Spacely Web: one website for people who need commercial space, partners who list it, and administrators. Prototype with simulated data.",

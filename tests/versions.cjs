@@ -10,14 +10,14 @@ let bad = 0; const ok = (t, name) => { if (!t) bad++; console.log(`${t ? 'PASS' 
   p.on('pageerror', (e) => errs.push(e.message));
   const v = () => p.evaluate(() => document.documentElement.dataset.v || '0');
   await p.goto(base + '#/'); await p.waitForSelector('.vbar');
-  ok((await v()) === '0', 'Opens on the current design');
-  await p.goto(base + '#/login'); await p.locator('main input').first().fill('someone@example.com');
+  ok((await v()) === '14', 'Opens on version 14, Bento');
+  await p.goto(base + '?v=0#/login'); await p.reload(); await p.locator('main input').first().fill('someone@example.com');
   await p.getByRole('button', { name: /^Next:/ }).click();
   ok((await v()) === '1', 'Next opens version 1');
   ok(p.url().endsWith('#/login') && (await p.locator('main input').first().inputValue()) === 'someone@example.com', 'Page and typed text stay when switching');
   await p.reload(); await p.waitForSelector('.vbar'); ok((await v()) === '1', 'Choice stays after a refresh');
   await p.getByRole('button', { name: /^Previous:/ }).click(); await p.getByRole('button', { name: /^Previous:/ }).click();
-  ok((await v()) === '45', 'Previous goes from the current design to version 45');
+  ok((await v()) === '45', 'Previous goes from the first design to version 45');
   await p.evaluate(() => sessionStorage.setItem('spacely-web-session', JSON.stringify({ user: 'arjun', mode: 'partner' })));
   await p.goto(base + '#/partner'); await p.reload(); await p.waitForSelector('.desk');
   await p.locator('.vbn').click(); const d = p.getByRole('dialog');

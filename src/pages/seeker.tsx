@@ -9,14 +9,18 @@ import { shrink } from '../lib/files';
 import { Mini, Rail, VCard } from '../components/cards';
 import { Finder } from '../components/search';
 import { Avatar, Badge, Btn, DateTile, Empty, Field, IconBtn, KV, Menu, Modal, Note, Pass, Pic, Radio, Sel, Switch, Tabs, Txt, cx, useForm, wait } from '../components/ui';
+import { BentoHome } from '../components/bento';
+import { useVersion } from '../lib/versions';
 import { SiteHead } from '../components/shells';
 import { Areas, H, Tiles, live } from './public';
 
 export const nextVisit = (vs: Visit[]) => vs.filter((v) => v.status === 'Confirmed' && v.date >= todayIso()).sort((a, b) => a.date.localeCompare(b.date))[0];
 export function Home() {
+  const bento = useVersion().bento;
   const { db, user, open } = useStore(), u = user!, ls = live(db), { list } = useNotifs('seeker'), nx = nextVisit(db.visits.filter((v) => v.seeker === u.id)), me = db.geo || GEO[db.area] || GEO[u.locality];
   const rec = [...ls].filter((l) => l.owner !== u.id).sort((a, b) => (+(b.type === u.need.type) * 3 + +(b.locality === u.locality)) - (+(a.type === u.need.type) * 3 + +(a.locality === u.locality)) || b.saves - a.saves).slice(0, 6), near = me ? [...ls].filter((l) => l.owner !== u.id).sort((a, b) => km(me, place(a)) - km(me, place(b))).slice(0, 6) : [], feat = ls.filter((l) => promoted(db, l.id) || l.verified).slice(0, 6), seen = db.recent.map((x) => db.listings.find((l) => l.id === x)!).filter((l) => l?.status === 'Live').slice(0, 3), last = db.searches[0], news = list.filter((n) => !n.read).slice(0, 3);
   const n = { s: (db.saved[u.id] || []).length, e: db.enquiries.filter((e) => e.seeker === u.id).length, v: db.visits.filter((v) => v.seeker === u.id).length };
+  if (bento) return <BentoHome {...{ rec, near, seen, last, news, nx, n }} />;
   return <><div className="ban sm"><div className="w"><div className="b1"><h1>Hello {u.name.split(' ')[0]}, what space do you need?</h1><Finder />{last && <p className="s cont">Continue your last search: <Link className="ulk" to={'/explore?q=' + encodeURIComponent(last)}>{last}</Link></p>}</div><div className="cnt">{([['Saved', n.s, '/saved'], ['Enquiries', n.e, '/activity'], ['Visits', n.v, '/activity?tab=visits']] as const).map(([a, b, to]) => <Link key={a} to={to}><span className="num">{b}</span><span className="s">{a}</span></Link>)}</div></div></div>
     <div className="w lift"><h2 className="sr">What are you looking for?</h2><Tiles /></div><div className="w hmx">
     {(nx || news.length > 0) && <div className="live">{nx && <section className="nite nxt"><DateTile d={nx.date} /><div className="f1"><h2 className="h4">Next visit</h2><p className="b">{listingOf(db, nx.listing).name}</p><p className="s">Confirmed for {nx.slot} with {userOf(db, nx.owner).name}</p></div><Btn kind="sec" size="sm" to={`/activity?tab=visits&id=${nx.id}`}>See visit details</Btn></section>}{news.length > 0 && <section className="card pad"><div className="row sp"><h2 className="h4">New for you</h2><Link className="link s tap" to="/notifications">See all</Link></div>{news.slice(0, 2).map((x) => <Link key={x.id} to={x.link} className="nw1"><span className="b s">{x.title}</span><span className="s mut ell">{x.text}</span></Link>)}</section>}</div>}

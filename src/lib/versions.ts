@@ -14,15 +14,15 @@ export type Nav = 'side' | 'line' | 'top' | 'rail' | 'drawer';
 /** How people move around the public and seeker pages. Left out: links in the header. See components/menus.tsx. */
 export type MenuKind = 'dock' | 'float' | 'tab' | 'drawer' | 'full' | 'gesture' | 'crumb' | 'hub' | 'context';
 /** How search results are laid out. Left out: a grid. */
-export type Results = 'rows' | 'feed' | 'masonry' | 'carousel' | 'asym' | 'split';
+export type Results = 'rows' | 'feed' | 'masonry' | 'carousel' | 'asym' | 'split' | 'bento';
 export type Head = 'base' | 'pill' | 'centre' | 'block';
 /** Photos on a space page: a wall, one wide photo over a strip, one row, or photos beside the facts. */
 export type Gallery = 'wall' | 'wide' | 'film' | 'side';
 export type Section = 'cats' | 'feat' | 'map' | 'new' | 'how' | 'promo' | 'checks' | 'price' | 'faq';
 interface Colours { page: string; card?: string; bg: string; surf: string; line: string; line2: string; ink: string; t2: string; t3?: string; o: string; ono: string; pri: string; onpri?: string; prih: string; tint: string; apr: string; hero: string; onhero: string; pan: string; onpan?: string; pan2: string; pan3: string; nt: string; sel?: string; onsel?: string }
-export interface Version { n: number; name: string; look: string; dark?: boolean; head: string; body: string; hw?: number; hls?: string; r: [number, number, number]; c: Colours; hero: Hero; card: Card; cats: Cats; nav: Nav; bar: Head; cols: 2 | 3 | 4; gal: Gallery; login: 'art' | 'photo' | 'plain'; order: Section[]; menu?: MenuKind; list?: Results; /** Photo behind the whole top of the landing page. */ back?: string; x?: Record<string, string> }
+export interface Version { n: number; name: string; look: string; dark?: boolean; head: string; body: string; hw?: number; hls?: string; r: [number, number, number]; c: Colours; hero: Hero; card: Card; cats: Cats; nav: Nav; bar: Head; cols: 2 | 3 | 4; gal: Gallery; login: 'art' | 'photo' | 'plain'; order: Section[]; menu?: MenuKind; list?: Results; /** Pages built as one grid of tiles. See components/bento.tsx. */ bento?: boolean; /** Photo behind the whole top of the landing page. */ back?: string; x?: Record<string, string> }
 const DM = '"DM Sans",system-ui,sans-serif';
-export const V0 = { n: 0, name: 'Current design', look: 'Bold orange, photo first', hero: 'floor', card: 'over', cats: 'tiles', nav: 'side', bar: 'base', cols: 3, gal: 'wall', login: 'art', order: ['cats', 'feat', 'map', 'new', 'how', 'promo', 'checks', 'price', 'faq'] } as unknown as Version;
+export const V0 = { n: 0, name: 'First design', look: 'Bold orange, photo first', hero: 'floor', card: 'over', cats: 'tiles', nav: 'side', bar: 'base', cols: 3, gal: 'wall', login: 'art', order: ['cats', 'feat', 'map', 'new', 'how', 'promo', 'checks', 'price', 'faq'] } as unknown as Version;
 
 export const VERSIONS: Version[] = [
   { n: 1, name: 'Plain', look: 'Minimalist black on white', head: '"Instrument Sans"', body: '"Instrument Sans"', hw: 600, hls: '-.035em', r: [8, 10, 12], hero: 'type', card: 'under', cats: 'text', nav: 'top', bar: 'base', cols: 3, gal: 'wide', login: 'plain', order: ['feat', 'new', 'how', 'price', 'faq'],
@@ -51,7 +51,7 @@ export const VERSIONS: Version[] = [
     c: { page: '#FFFFFF', bg: '#F7F7F7', surf: '#F0F0F0', line: '#DDDDDD', line2: '#A6A6A6', ink: '#0A0A0A', t2: '#565656', o: '#E3122B', ono: '#FFFFFF', pri: '#C80C23', prih: '#A3081B', tint: '#FDECEE', apr: '#F4B5BC', hero: '#D40E26', onhero: '#FFFFFF', pan: '#0A0A0A', pan2: '#242424', pan3: '#363636', nt: '#CFCFCF' } },
   { n: 13, name: 'Midnight', look: 'Quiet navy with ice blue', dark: true, head: '"Hanken Grotesk"', body: '"Hanken Grotesk"', hw: 600, hls: '-.03em', r: [10, 14, 18], hero: 'map', card: 'under', cats: 'pills', nav: 'rail', bar: 'base', cols: 4, gal: 'side', login: 'plain', order: ['cats', 'feat', 'new', 'how', 'checks', 'price', 'faq'],
     c: { page: '#0B1322', card: '#131D30', bg: '#101A2B', surf: '#1B2740', line: '#24324F', line2: '#54688F', ink: '#EAF1FB', t2: '#A9B8D1', o: '#8CCBFF', ono: '#07182B', pri: '#8CCBFF', onpri: '#07182B', prih: '#B0DBFF', tint: '#17304A', apr: '#2F5478', hero: '#0B1322', onhero: '#EAF1FB', pan: '#131D30', pan2: '#1E2C48', pan3: '#2B3C5F', nt: '#A9B8D1', sel: '#EAF1FB', onsel: '#0B1322' }, x: { m0: '#16233A', m1: '#0D1729', m2: '#22324F', m3: '#3A4E74' } },
-  { n: 14, name: 'Tiles', look: 'Everything in blocks, olive and sky', head: 'Outfit', body: 'Outfit', hw: 600, hls: '-.03em', r: [16, 24, 32], hero: 'bento', card: 'boxed', cats: 'icons', nav: 'side', bar: 'pill', cols: 3, gal: 'side', login: 'photo', order: ['feat', 'cats', 'how', 'new', 'checks', 'price', 'faq'],
+  { n: 14, name: 'Bento', look: 'One grid of tiles on every page, olive and sky', head: 'Outfit', body: 'Outfit', hw: 600, hls: '-.03em', r: [16, 24, 32], hero: 'bento', card: 'boxed', cats: 'icons', nav: 'side', bar: 'pill', cols: 3, gal: 'side', login: 'photo', list: 'bento', bento: true, order: ['feat', 'cats', 'how', 'new', 'checks', 'price', 'faq'],
     c: { page: '#EDEFE8', card: '#FFFFFF', bg: '#F5F6F1', surf: '#E7EADF', line: '#DCE0D1', line2: '#A3AA8F', ink: '#1E2413', t2: '#535B42', t3: '#535B42', o: '#B9D8EE', ono: '#1E2413', pri: '#4B5B1F', prih: '#3A4717', tint: '#E9EEDB', apr: '#C9D4A5', hero: '#EDEFE8', onhero: '#1E2413', pan: '#333F16', pan2: '#445222', pan3: '#566630', nt: '#D3DBBB' } },
   { n: 15, name: 'Lemon', look: 'Lemon and slate, close to the newest app look', head: 'Poppins,"DM Sans"', body: '"DM Sans"', hw: 600, hls: '-.03em', r: [12, 16, 24], hero: 'split', card: 'under', cats: 'circles', nav: 'line', bar: 'base', cols: 3, gal: 'wall', login: 'art', order: ['cats', 'feat', 'map', 'new', 'how', 'promo', 'checks', 'price', 'faq'],
     c: { page: '#FFFFFF', bg: '#F8F9FA', surf: '#F3F5F7', line: '#E6E9ED', line2: '#87919B', ink: '#202F3E', t2: '#566370', t3: '#5D6974', o: '#FFE16B', ono: '#202F3E', pri: '#202F3E', prih: '#33475B', tint: '#FFF8DB', apr: '#FFEDA6', hero: '#FFE16B', onhero: '#202F3E', pan: '#202F3E', pan2: '#2F4153', pan3: '#40546A', nt: '#CBD3DB' } },
@@ -84,7 +84,9 @@ export function tokens(v: Version): Record<string, string> {
 const KEY = 'spacely-web-version', subs = new Set<() => void>();
 const ok = (s: string | null) => s !== null && /^\d{1,2}$/.test(s) && +s <= VERSIONS.length;
 /** "?v=7" in the address opens version 7. "?bar=0" hides the version bar, for screenshots and presenting. */
-const start = () => { const u = new URLSearchParams(location.search).get('v'); if (ok(u)) return +u!; try { const s = localStorage.getItem(KEY); if (ok(s)) return +s!; } catch { /* storage is blocked */ } return 0; };
+/** The version people see when they open the site. */
+const DEFAULT = 14;
+const start = () => { const u = new URLSearchParams(location.search).get('v'); if (ok(u)) return +u!; try { const s = localStorage.getItem(KEY); if (ok(s)) return +s!; } catch { /* storage is blocked */ } return DEFAULT; };
 export const showBar = new URLSearchParams(location.search).get('bar') !== '0';
 let now = start();
 function paint() {
@@ -96,7 +98,7 @@ function paint() {
 paint();
 export function setVersion(n: number) {
   now = n; paint(); try { localStorage.setItem(KEY, String(n)); } catch { /* storage is blocked */ }
-  try { const u = new URL(location.href); if (n) u.searchParams.set('v', String(n)); else u.searchParams.delete('v'); history.replaceState(history.state, '', u); } catch { /* a page opened from disk may not change its address */ }
+  try { const u = new URL(location.href); if (n !== DEFAULT) u.searchParams.set('v', String(n)); else u.searchParams.delete('v'); history.replaceState(history.state, '', u); } catch { /* a page opened from disk may not change its address */ }
   subs.forEach((f) => f());
 }
 export const useVersion = () => byN(useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => now));

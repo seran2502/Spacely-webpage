@@ -1,4 +1,4 @@
-# Spacely Web V6
+# Spacely Web V7
 
 One website for three kinds of people: those looking for commercial space (Spacely), those listing it (Spacely Partner), and the Spacely team (administrator). Designed by Seran K.
 
@@ -20,11 +20,11 @@ npm run build:single   # the one-file preview, in dist-single/index.html
 npm run preview        # opens the built site
 ```
 
-React, TypeScript and Vite. Colours and type are in `src/styles/base.css`, with shared parts in `src/styles/v3.css`. The current design is in `src/styles/v4.css`. Versions 1 to 20 are in `src/lib/versions.ts` (colours, fonts, corners) and `src/styles/versions.css` (layouts). Versions 21 to 45 are in `src/lib/versions2.ts` and `src/styles/versions2.css`, with their page tops in `src/components/heroes2.tsx` and their menus in `src/components/menus.tsx`.
+React, TypeScript and Vite. Colours and type are in `src/styles/base.css`, with shared parts in `src/styles/v3.css`. The design the site opens in, Bento, is in `src/components/bento.tsx` and `src/styles/bento.css`. The first design is in `src/styles/v4.css`. Versions 1 to 20 are in `src/lib/versions.ts` (colours, fonts, corners) and `src/styles/versions.css` (layouts). Versions 21 to 45 are in `src/lib/versions2.ts` and `src/styles/versions2.css`, with their page tops in `src/components/heroes2.tsx` and their menus in `src/components/menus.tsx`.
 
 ## 45 versions of the design
 
-The site opens in the current design. The dark bar at the top switches the whole site, for all three roles, between that design and 45 others. The page you are on, your login and anything typed stay as they are, and the browser remembers your choice.
+The site opens in version 14, Bento. The dark bar at the top switches the whole site, for all three roles, between the first design and 45 versions. The page you are on, your login and anything typed stay as they are, and the browser remembers your choice.
 
 | No. | Version | Look |
 |---|---|---|
@@ -41,7 +41,7 @@ The site opens in the current design. The dark bar at the top switches the whole
 | 11 | Glass | Clear panels over photos and morning blue |
 | 12 | Swiss | Red poster, strict grid and very large type |
 | 13 | Midnight | Quiet navy with ice blue |
-| 14 | Tiles | Everything in blocks, olive and sky |
+| 14 | Bento (was Tiles) | One grid of tiles on every page, olive and sky. The site opens in this one |
 | 15 | Lemon | Lemon and slate, close to the newest app look |
 | 16 | Manifest | Cardboard and white shipping labels |
 | 17 | Desktop | Old computer windows on teal |
@@ -137,11 +137,20 @@ The space guide in 25 and 34 is a set of fixed questions answered from the sampl
 
 - `?v=7` in the address opens version 7. Put it before the `#`, such as `/?v=7#/explore`.
 - `?bar=0` hides the version bar, for screenshots or a presentation: `/?v=7&bar=0#/`.
-- **To keep one version:** in `src/lib/versions.ts` change the final `return 0` in `start` to its number, and remove `<VersionBar />` from `src/components/shells.tsx`.
+- `?v=0` opens the first design.
+- **To open the site in another version:** change `DEFAULT` in `src/lib/versions.ts` to its number. A browser that already chose a version keeps it.
+- **To keep one version only:** set `DEFAULT` as above, and remove `<VersionBar />` from `src/components/shells.tsx`.
 - `node tools/versions-png.cjs --out=folder` saves 16 PNG screens of every version, one folder each. Run `npm run build:single` first.
 - The fonts are free to use under the SIL Open Font License. See `src/assets/fonts/OFL.txt`.
 
-## What the current design has
+## What Bento has
+
+- The landing page, seeker home, partner overview and administrator overview are each one grid of tiles, 12 columns on a computer, 6 to 12 on a tablet and one or two tiles across on a phone.
+- Big tiles hold what matters most to that person: search for visitors and seekers, enquiries and views for partners, waiting decisions for the administrator.
+- Search results, the space page, partner listings and the footer use the same tiles. Forms, logins and tables keep their layout and take the Bento colours and corners.
+- Everything from the first design still works: the features below are the same in every version.
+
+## What the first design has
 
 - A new look for all three roles: a bold search page, photo-first cards, rows that slide, round categories, quick filters and a floating phone menu. The layout ideas come from food and grocery apps. No other brand's logo, picture or wording is used.
 - A floor plan that shows real size. Each block is 250 sq. ft.

@@ -7,6 +7,7 @@ import { useVersion, type Hero, type Version } from '../lib/versions';
 import { available, inr, plural, sqft } from '../lib/util';
 import { SizePick, catPic, live } from '../pages/public';
 import { Shot, Words, pick, useLive } from './heroparts';
+import { BentoTop } from './bento';
 import { MORE } from './heroes2';
 import { SpaceMap } from './map';
 import { SiteHead } from './shells';
@@ -21,7 +22,7 @@ function Register() {
   return <><Words /><div className="hrg"><table><caption>Free soonest</caption><thead><tr><th scope="col">Space</th><th scope="col">Area</th><th scope="col">Free from</th><th scope="col">Rent a month</th></tr></thead><tbody>{ls.map((l) => <tr key={l.id}><th scope="row"><Link to={'/property/' + l.id}>{l.name}</Link></th><td>{sqft(l.area)}</td><td>{available(l)}</td><td>{inr(l.rent)}</td></tr>)}</tbody></table><Link className="ulk" to="/explore">See all spaces</Link></div></>;
 }
 /** Versions that lead with one photo each lead with a different one. */
-const LEAD: Record<number, string> = { 10: 'perungudi-office', 14: 'guindy-commercial-space', 15: 't-nagar-shop-front', 17: 'omr-covered-parking', 18: 'oragadam-industrial-shed' };
+const LEAD: Record<number, string> = { 10: 'perungudi-office', 15: 't-nagar-shop-front', 17: 'omr-covered-parking', 18: 'oragadam-industrial-shed' };
 const useLead = () => { const n = useVersion().n, ls = useLive(); return pick(ls, [LEAD[n], 'perungudi-office', 'ambattur-warehouse'])[0]; };
 const Photo = () => <Words />;
 function Split() { const l = useLead(); return <><Words />{l && <Shot l={l} className="big1" />}</>; }
@@ -29,7 +30,8 @@ function MapHero() { const ls = useLive(), nav = useNavigate(); return <><Words 
 function Mosaic() { const ls = pick(useLive(), ['ambattur-warehouse', 'guindy-commercial-space', 'perungudi-office', 'omr-covered-parking', 'red-hills-storage']); return <><Words /><div className="hms">{ls.map((l) => <Shot key={l.id} l={l} />)}</div></>; }
 function Cover() { const ls = pick(useLive(), ['guindy-commercial-space', 'perungudi-office', 'red-hills-storage', 'ambattur-warehouse']); return <><Words />{ls[0] && <Shot l={ls[0]} className="big1" />}<ul className="hin" aria-label="Also free to rent">{ls.slice(1).map((l) => <li key={l.id}><Link to={'/property/' + l.id}><b>{l.name}</b><span>{sqft(l.area)}, {inr(l.rent)} a month</span></Link></li>)}</ul></>; }
 function Bento() {
-  const ls = useLive(), l = useLead(), nav = useNavigate();
+  const ls = useLive(), l = useLead(), nav = useNavigate(), own = useVersion().bento;
+  if (own) return <BentoTop />;
   return <><Words />{l && <Shot l={l} className="tl2" />}<div className="tl3"><SizePick /></div><div className="tl4"><SpaceMap items={ls.slice(0, 5)} pick={(id) => nav('/property/' + id)} h={250} /></div><Link to="/explore" className="tl5"><span className="num">{ls.length}</span><span>{plural(ls.length, 'space').replace(/^\d+ /, '')} to rent now</span><ArrowRight size={22} aria-hidden="true" /></Link></>;
 }
 /** Kolam: dots with lines that loop around them, the same on all four sides, as drawn on doorsteps in Tamil Nadu. */
