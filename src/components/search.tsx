@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronDown, Clock, MapPin, Search } from 'lucide-react';
+import { ChevronDown, Clock, MapPin, Search } from './icons';
 import { useStore } from '../lib/store';
 import { suggest } from '../lib/util';
 import { cx } from './ui';

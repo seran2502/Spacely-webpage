@@ -1,0 +1,69 @@
+/* The Spacely theme, taken from the final design of the Spacely and Spacely Partner apps.
+   Loaded last. Orange marks one main action, cocoa is text and navigation, cream and peach are quiet surfaces.
+   Leaf and red are for status only. */
+:root{
+--page:#FFFAF0;--card:#FFFFFF;--bg:#FFFAF0;--surf:#FFF1D0;--line:#F5E6CB;--line2:#9A7C6C;
+--ink:#4A3028;--t2:#6E5448;--t3:#775D50;
+--o:#F28C28;--ono:#4A3028;--o2:#F7A04B;--pri:#4A3028;--onpri:#FFFFFF;--pri-h:#35211B;
+--tint:#FFF1D0;--peach:#FFE8C9;--peach2:#FBC98C;--apricot:#FFE5AE;--lilac:#F9E2C6;--onpeach:#84430F;--pick:#D9741A;--love:#C8421F;
+--hero:#FFF1D0;--onhero:#4A3028;--pan:#4A3028;--onpan:#FFFFFF;--pan2:#5C4036;--pan3:#6E5448;--pan4:#9A7C6C;--nt:#F2DFCB;
+--sel:#4A3028;--onsel:#FFFFFF;--sel2:#35211B;--ring:rgba(217,116,26,.22);--hov:rgba(74,48,40,.1);--tact:#FFFFFF;--tact2:#F2DFCB;
+--ok:#4C6424;--onok:#FFFFFF;--oks:#EAEFD3;--wa:#84430F;--was:#FFE8C9;--er:#B0311A;--ers:#FCE1D6;--in:#4A3028;--pr:#6E5448;--ne:#6E5448;
+--fl0:#5C4036;--fl0b:#5C4036;--fl1:#4A3028;--fl2:#6E5448;--fla:#FBC98C;--flb:#F28C28;--flc:#B9650F;--flp:#F28C28;--flq:#B9650F;--flr:#FBC98C;
+--m0:#FFF1D0;--m1:#FFE1A6;--m2:#F5E6CB;--m3:#FFFFFF;--bar:#F9BE7C;
+--fh:Manrope,system-ui,sans-serif;--fbd:Manrope,system-ui,sans-serif;--hw:800;--hls:-.03em;
+--r1:16px;--r2:22px;--r3:22px;--rs:12px;--rm:16px;--rp:14px}
+
+/* Buttons */
+.btn{border-radius:16px;font-weight:600}.btn.xs{border-radius:12px}
+.btn.pri,:root .finder .btn.ink,.btn.ink{background:var(--o);color:var(--ono)}.btn.pri:hover,:root .finder .btn.ink:hover,.btn.ink:hover{background:var(--o2)}
+.btn.sec,.btn.dim{background:var(--card);color:var(--ink);border-color:var(--line2)}.btn.sec:hover{background:var(--surf);border-color:var(--line2)}
+.btn.dan{background:var(--er);border-color:var(--er);color:#fff}.btn.dan:hover{background:#8F2614;border-color:#8F2614}
+.btn:disabled,.btn.pri:disabled,.btn.sec:disabled,.btn.dan:disabled{background:var(--surf);color:var(--t2);border-color:transparent}
+.link,.ulk{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}.link:hover,.ulk:hover{text-decoration-thickness:2.5px}
+
+/* Inputs, chips and choices */
+.inp{height:52px;min-height:52px}.inp input,.inp select{height:50px}.hsr.hsr{height:46px;min-height:46px}.hsr.hsr input{height:44px}
+:root .inp:not(.hsr):not(.bad){border-color:var(--line2)}:root .inp:focus-within:not(.bad),.hsr:focus-within{border-color:var(--pick);box-shadow:0 0 0 3px var(--ring)}
+.chip{border-color:var(--line2);border-radius:14px;font-weight:600}
+.chip.on,.chip[aria-checked=true],:root .cir button.on,.rad.on{background:var(--peach);border-color:var(--pick);color:var(--onpeach);box-shadow:inset 0 0 0 .5px var(--pick)}
+.rad.on .mut,.rad.on>svg,.chip.on svg{color:var(--onpeach)}
+.cbx{border-color:var(--line2)}.sw{background:var(--line2)}
+
+/* Badges: one shape, colour by meaning */
+.badge{height:24px;border-radius:12px;border:0;padding:0 10px 0 8px;gap:4px;font-size:13px;line-height:16px;font-weight:700;background:var(--surf);color:var(--t2)}
+.badge svg{flex:none}.badge.ok{background:var(--oks);color:var(--ok)}.badge.wa{background:var(--was);color:var(--wa)}.badge.er{background:var(--ers);color:var(--er)}.badge.plain{padding:0 10px}
+.badge .pt0{width:6px;height:6px;border-radius:3px;background:currentColor;margin:0 3px}
+.free{background:var(--oks);color:var(--ok);font-weight:700}
+.heart{width:44px;height:44px}.heart[aria-pressed=true],.hsv[aria-pressed=true] svg{color:var(--love)}
+.ib .dot,.ud{background:var(--love)}
+
+/* Navigation */
+.bn{border-radius:24px;box-shadow:0 6px 22px rgba(0,0,0,.18)}.bn a{color:#fff;font-weight:600}.bn a.on{font-weight:700}.bn .bdg{background:var(--peach2);color:var(--ink)}
+.adm .side a.it.on,.ptr .side.card .it.on{background:var(--o);color:var(--ono);font-weight:700}.adm .side a.it.on .c{color:var(--ono)}
+.side.dr .it.on{background:var(--o);color:var(--ono)}.side.dr .it.on .c{color:var(--ono)}
+.hdo{color:var(--ink)}
+
+/* Tiles */
+.bz-sky{background:var(--peach);color:var(--ink)}.bz-leaf{background:var(--apricot)}.bz-dark .dt{background:#fff}
+.bzf.bz-sky:hover,.bzf.bz-leaf:hover{background:var(--peach2);color:var(--ink)}
+.hz .tl3{background:var(--peach);color:var(--ink)}
+.ban.hz{background:var(--hero);border-radius:0 0 32px 32px}.ban.hz .hzw{padding-bottom:32px}
+.bzt a{position:relative;justify-content:flex-start;min-height:124px;padding:14px 16px;background:var(--surf);overflow:hidden}.bzt li:nth-child(6n+2) a,.bzt li:nth-child(6n+3) a{background:var(--lilac)}.bzt li:nth-child(6n+4) a,.bzt li:nth-child(6n+5) a{background:var(--apricot)}.bzt a:hover{background:var(--peach2)}
+.bzt a .cic{order:2;margin:auto 0 0 auto;width:72px;height:56px}
+.cic{object-fit:contain}
+.bzk svg{color:var(--ink)}
+.mpin{border:0;box-shadow:0 2px 8px rgba(74,48,40,.22);color:var(--ink);font-weight:700}.mpin:hover,.mpin.on{background:var(--peach2);color:var(--ink)}
+.mdot{background:var(--ink)}
+
+/* Charts: the last or highest column is cocoa */
+:root .cw i,:root .hb i{background:var(--bar)}:root .cw i.hi{background:var(--ink)}
+.mtr i{background:var(--o)}
+
+/* Logo, size picker and small corrections */
+:root .logo .ma{fill:var(--o)}:root .logo .mb,:root .logo .lt{fill:currentColor}
+:root .hz .tl3 button.on,.szp button.on{background:var(--card);border-color:var(--pick);color:var(--onpeach);box-shadow:inset 0 0 0 .5px var(--pick);font-weight:700}
+.cbx{border-radius:6px}
+@media(min-width:761px) and (max-width:1100px){.bzt{grid-template-columns:1fr 1fr}}
+.bzt .b{overflow-wrap:anywhere}
+.bn a.on .bdg{background:#fff;color:var(--ink)}

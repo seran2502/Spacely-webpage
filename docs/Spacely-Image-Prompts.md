@@ -18,7 +18,7 @@
 ## What the site shows until the photos are made
 
 - **Hero:** the loading area photo of Ambattur Warehouse.
-- **Categories:** a photo of one property in that category.
+- **Categories:** the drawing for that type of space, from `kinds/`.
 - **Properties:** every property has at least one photo of its own. Only Ambattur Warehouse has all five. The gallery shows the photos that exist and never repeats one to fill a gap.
 - **Profiles:** initials.
 - **Marketing:** an existing loading dock photo and the partner illustration. The agreement photo has no stand-in, so its place on How it works stays empty.
@@ -915,7 +915,7 @@ Two Indian professionals, a woman and a man, discussing a property agreement on 
 
 ## Illustrations
 
-All drawn as SVG in the Spacely colours, with a transparent background. The drawing code is in `tools/illustrations.mjs`, so they need no prompt.
+All SVG, from the final design of the Spacely apps, with a transparent background, so they need no prompt.
 
 | File | Status | Shown on | Picture |
 |---|---|---|---|

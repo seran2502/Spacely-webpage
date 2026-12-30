@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Briefcase, Building2, Check, IndianRupee, LockKeyhole, Mail, MapPin, Maximize, Phone, User as UserIcon } from 'lucide-react';
+import { ArrowLeft, Briefcase, Building2, Check, IndianRupee, LockKeyhole, Mail, MapPin, Maximize, Phone, User as UserIcon } from '../components/icons';
 import { passwordOk, rememberPassword, useStore } from '../lib/store';
 import { getSide, getWant, setSide, setWant, useGate } from '../lib/gate';
 import { CATS, DEMO_2FA, DEMO_OTP, DEMO_PASSWORD, LOCALITIES } from '../lib/seed';
 import { emailOk, mask, phoneOk, pwRules, todayIso } from '../lib/util';
 import { img } from '../lib/images';
-import { useVersion } from '../lib/versions';
 import type { User } from '../lib/types';
-import { Btn, CAT_ICON, Done, Field, Illo, Logo, Note, Pass, Pic, Radio, Sel, Tick, Txt, cx, useForm, wait } from '../components/ui';
+import { Btn, CAT_ICON, Done, Field, Illo, Logo, Note, Pass, Radio, Sel, Tick, Txt, cx, useForm, wait } from '../components/ui';
 
 // The sign-up details, including the password, stay in memory only. Refreshing the page clears them.
 type Flow = { purpose: 'signup' | 'login' | 'reset'; to: string; sent: number; user?: string; pass?: string; data?: Partial<User>; ok?: boolean };
@@ -26,27 +25,8 @@ type Who = keyof typeof HELLO;
 /** Spacely or Spacely Partner, from the address or from what the person was about to do. */
 function useWho(): Who { const [q] = useSearchParams(), w = getWant(), f = q.get('for'), who: Who = f === 'partner' || (!f && (w?.kind === 'list' || !!w?.path.startsWith('/partner'))) ? 'partner' : 'seeker'; useEffect(() => setSide(f || w ? who : undefined), [f, who]); return who; }
 const Switcher = ({ who, to }: { who: Who; to: string }) => <nav className="sgm" aria-label="Choose your account">{([['seeker', 'Spacely', 'Find space'], ['partner', 'Spacely Partner', 'List space']] as const).map(([k, t, x]) => <Link key={k} replace to={`${to}?for=${k}`} aria-current={who === k ? 'page' : undefined} className={who === k ? 'on' : ''}><span className="b">{t}</span><span className="xs">{x}</span></Link>)}</nav>;
-/** The login photo is different in each version that has one: Spacely first, then Spacely Partner. */
-const LOGIN: Record<number, [string, string]> = {
-  4: ['velachery-commercial-parking/2-interior', 'omr-covered-parking/2-interior'],
-  6: ['perungudi-office/2-interior', 'poonamallee-storage-hub/2-interior'],
-  9: ['porur-business-office/2-interior', 't-nagar-shop-front/1-exterior'],
-  11: ['ambattur-warehouse/2-interior', 'sriperumbudur-logistics-warehouse/2-interior'],
-  14: ['guindy-commercial-space/1-exterior', 'red-hills-storage/2-interior'],
-  18: ['oragadam-industrial-shed/1-exterior', 'ambattur-warehouse/1-exterior'],
-  19: ['t-nagar-shop-front/1-exterior', 'porur-business-office/2-interior'],
-  24: ['ambattur-warehouse/3-interior-2', 'padi-storage-unit/1-exterior'],
-  27: ['guindy-commercial-space/1-exterior', 't-nagar-shop-front/1-exterior'],
-  30: ['madhavaram-warehouse-bay/1-exterior', 'omr-covered-parking/2-interior'],
-  34: ['velachery-commercial-parking/2-interior', 'perungudi-office/2-interior'],
-  35: ['perungudi-office/2-interior', 'guindy-commercial-space/1-exterior'],
-  36: ['sriperumbudur-logistics-warehouse/2-interior', 'velachery-commercial-parking/2-interior'],
-  37: ['oragadam-industrial-shed/1-exterior', 'madhavaram-truck-parking/1-exterior'],
-  40: ['porur-business-office/2-interior', 'ambattur-warehouse/1-exterior'],
-};
 function Frame({ art, title, text, children, back, side = true, who = getSide() || 'seeker' }: { who?: Who; art: string; title: string; text?: ReactNode; children: ReactNode; back?: () => void; side?: boolean }) {
-  const v = useVersion(), photo = v.login === 'photo' && (LOGIN[v.n] ?? LOGIN[6])[who === 'partner' ? 1 : 0];
-  return <div className={cx('au', !side && 'one')}>{side && <div className={cx('auL', photo && 'aup')}>{photo && <Pic src={img('properties/' + photo)} className="aub" eager />}<Link to="/" aria-label={who === 'partner' ? 'Spacely Partner home' : 'Spacely home'}><Logo h={30} sub={who === 'partner' ? 'Partner' : undefined} /></Link>{!photo && <Illo name={art} h={art.startsWith('role') ? 420 : 300} />}<div className="col g8 auw"><p className="num auq">{HELLO[who].h}</p><p className="mut">{HELLO[who].p}</p></div></div>}<main id="main" tabIndex={-1} className="auR"><div className="auB"><div className="row sp auT">{back ? <button type="button" className="link2" onClick={back}><ArrowLeft size={18} aria-hidden="true" />Back</button> : <Link to="/" className="aulg" aria-label={who === 'partner' ? 'Spacely Partner home' : 'Spacely home'}><Logo sub={who === 'partner' ? 'Partner' : undefined} /></Link>}</div><h1>{title}</h1>{text && <p className="mut">{text}</p>}{children}</div></main></div>;
+  return <div className={cx('au', !side && 'one')}>{side && <div className="auL"><Link to="/" aria-label={who === 'partner' ? 'Spacely Partner home' : 'Spacely home'}><Logo h={30} sub={who === 'partner' ? 'Partner' : undefined} /></Link><Illo name={art} h={art.startsWith('auth-') && !/otp|reset/.test(art) ? 240 : 300} /><div className="col g8 auw"><p className="num auq">{HELLO[who].h}</p><p className="mut">{HELLO[who].p}</p></div></div>}<main id="main" tabIndex={-1} className="auR"><div className="auB"><div className="row sp auT">{back ? <button type="button" className="link2" onClick={back}><ArrowLeft size={18} aria-hidden="true" />Back</button> : <Link to="/" className="aulg" aria-label={who === 'partner' ? 'Spacely Partner home' : 'Spacely home'}><Logo sub={who === 'partner' ? 'Partner' : undefined} /></Link>}</div><h1>{title}</h1>{text && <p className="mut">{text}</p>}{children}</div></main></div>;
 }
 const Social = () => { const { open } = useStore(); return <div className="col g8">{['Google', 'Facebook', 'X'].map((n) => <button type="button" key={n} className="btn sec full soc" onClick={() => open({ kind: 'social', id: n })}><img src={img('brand/' + n.toLowerCase())} alt="" width="20" height="20" />Continue with {n}</button>)}</div>; };
 const Or = () => <div className="or2"><span>or</span></div>;
@@ -56,7 +36,7 @@ export function Login() {
   const { db } = useStore(), { finish } = useGate(), ref = useRef<HTMLFormElement>(null), [st, set] = useState(''), [rem, setRem] = useState(false), want = getWant(), who = useWho();
   const f = useForm({ id: '', pass: '' }, (v) => ({ id: contactErr(v.id), pass: !v.pass && 'Enter your password' }));
   const go = async () => { if (!f.ok(ref.current)) return; set('busy'); await wait(); const u = findUser(db.users, f.v.id); if (!u || !passwordOk(u, f.v.pass)) return set('bad'); if (u.status === 'Suspended') return set('sus'); set('ok'); await wait(450); finish(u.id, rem); };
-  return <Frame who={who} art={'role-' + who} title="Welcome back" text={want?.kind || (want && want.path !== '/home') ? 'Log in and we will take you back to where you were.' : HELLO[who].login}><Switcher who={who} to="/login" /><form ref={ref} className="col g16" noValidate onSubmit={(e) => { e.preventDefault(); go(); }}>
+  return <Frame who={who} art={who === 'partner' ? 'auth-partner' : 'auth-login'} title="Welcome back" text={want?.kind || (want && want.path !== '/home') ? 'Log in and we will take you back to where you were.' : HELLO[who].login}><Switcher who={who} to="/login" /><form ref={ref} className="col g16" noValidate onSubmit={(e) => { e.preventDefault(); go(); }}>
     {st === 'bad' && <Fail><b>That email, number or password is not right.</b> Check them and try again, or <Link className="link" to="/forgot">reset your password</Link>.</Fail>}{st === 'sus' && <Fail><b>This account is suspended.</b> <Link className="link" to="/support">Contact support</Link> to find out why.</Fail>}
     <Field label="Email or mobile number" error={f.err('id')}><Txt icon={Mail} autoComplete="username" {...f.on('id')} /></Field><Field label="Password" error={f.err('pass')}><Pass autoComplete="current-password" {...f.on('pass')} /></Field>
     <div className="row sp wrap"><Tick on={rem} set={setRem}>Remember me</Tick><Link className="ulk s tap" to="/forgot">Forgot password?</Link></div>

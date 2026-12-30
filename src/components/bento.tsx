@@ -1,10 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, BadgeCheck, FileCheck, Plus, Zap, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BadgeCheck, FileCheck, Plus, Zap, type IconType } from './icons';
 import { useStore } from '../lib/store';
 import { useGate } from '../lib/gate';
-import { art, img } from '../lib/images';
-import { useVersion } from '../lib/versions';
+import { img } from '../lib/images';
 import type { DB, Listing, Notif, Visit } from '../lib/types';
 import { ago, available, cover, inr, listingOf, num, plural, promoted, sqft, userOf } from '../lib/util';
 import { FAQ, Faqs, HOW, SizePick, live } from '../pages/public';
@@ -12,9 +11,10 @@ import { Mini, Save, Tags } from './cards';
 import { Shot, Words, pick } from './heroparts';
 import { Finder } from './search';
 import { SpaceMap } from './map';
+import { SiteHead } from './shells';
 import { Badge, Btn, CatIcon, DateTile, Logo, Pic, Seal, cx } from './ui';
 
-// Version 14, Bento. Every page opens with one grid of tiles. A tile holds one thing, and its size says how much it matters.
+// Every main page opens with one grid of tiles. A tile holds one thing, and its size says how much it matters.
 // The number classes set the width out of 12 (w3 to w12), and t2r makes a tile two rows high. The grid is in styles/bento.css.
 type Tone = 'dark' | 'sky' | 'leaf';
 const T = ({ c, tone, children }: { c: string; tone?: Tone; children: ReactNode }) => <section className={cx('bz', c, tone && 'bz-' + tone)}>{children}</section>;
@@ -34,17 +34,17 @@ function AreaList({ c, tone, max }: { c: string; tone?: Tone; max: number }) {
 
 export function BentoTop() {
   const { db } = useStore(), ls = live(db), nav = useNavigate(), l = pick(ls, ['guindy-commercial-space', 'perungudi-office', 'ambattur-warehouse'])[0], soon = [...ls].sort((a, b) => a.from.localeCompare(b.from) || a.rent - b.rent).slice(0, 3);
-  return <><Words />{l && <Shot l={l} className="tl2" />}<div className="tl3"><SizePick /></div><div className="tl4"><SpaceMap items={pick(ls, ['sriperumbudur-logistics-warehouse', 'ambattur-warehouse', 'guindy-commercial-space', 'red-hills-storage', 'omr-covered-parking'])} pick={(id) => nav('/property/' + id)} h={250} /></div>
-    <div className="tl5"><p className="num">{ls.length}</p><p>{plural(ls.length, 'space').replace(/^\d+ /, '')} to rent now</p><ul>{soon.map((x) => <li key={x.id}><Link to={'/property/' + x.id}><b>{x.name}</b><span>{available(x) === 'Now' ? 'Free now' : `Free from ${available(x)}`}, {inr(x.rent)}</span></Link></li>)}</ul><Link to="/explore" className="bzgo">See all spaces<ArrowRight size={18} aria-hidden="true" /></Link></div></>;
+  return <div className="ban hz"><SiteHead hero /><div className="w hzw"><Words />{l && <Shot l={l} className="tl2" />}<div className="tl3"><SizePick /></div><div className="tl4"><SpaceMap items={pick(ls, ['sriperumbudur-logistics-warehouse', 'ambattur-warehouse', 'guindy-commercial-space', 'red-hills-storage', 'omr-covered-parking'])} pick={(id) => nav('/property/' + id)} h={250} /></div>
+    <div className="tl5"><p className="num">{ls.length}</p><p>{plural(ls.length, 'space').replace(/^\d+ /, '')} to rent now</p><ul>{soon.map((x) => <li key={x.id}><Link to={'/property/' + x.id}><b>{x.name}</b><span>{available(x) === 'Now' ? 'Free now' : `Free from ${available(x)}`}, {inr(x.rent)}</span></Link></li>)}</ul><Link to="/explore" className="bzgo">See all spaces<ArrowRight size={18} aria-hidden="true" /></Link></div></div></div>;
 }
 export function BentoLanding() {
-  const { db } = useStore(), { need } = useGate(), v = useVersion(), [side, setSide] = useState(0), ls = live(db), lead = 'guindy-commercial-space', p = db.settings.plans;
+  const { db } = useStore(), { need } = useGate(), [side, setSide] = useState(0), ls = live(db), lead = 'guindy-commercial-space', p = db.settings.plans;
   const feat = ls.filter((l) => l.id !== lead).sort((a, b) => +promoted(db, b.id) - +promoted(db, a.id) || +b.verified - +a.verified || b.saves - a.saves).slice(0, 5), rec = [...ls].filter((l) => !feat.includes(l)).sort((a, b) => b.published - a.published).slice(0, 4);
   return <div className="w bzw"><div className="bzhd"><div><h2>Featured spaces</h2><p className="mut">Promoted and verified listings come first</p></div><Link className="link tap nw" to="/explore">See all</Link></div>
     <div className="bzg">{feat.slice(0, 3).map((l, i) => <Space key={l.id} l={l} c={i ? 'w3' : 'w6 t2r'} />)}<Types c="w6" />{feat.slice(3).map((l) => <Space key={l.id} l={l} c="w3" />)}<AreaList c="w6" tone="sky" max={8} />
       <T c="w8" tone="leaf"><div className="bzh wrap"><h2>How Spacely works</h2><div className="seg" role="group" aria-label="How it works for">{HOW.map(([t], i) => <button type="button" key={t} className={side === i ? 'on' : ''} aria-pressed={side === i} onClick={() => setSide(i)}>{t}</button>)}</div></div><ol className="bzs">{HOW[side][1].map(([a, b], k) => <li key={a}><span className="num">{k + 1}</span><p className="b">{a}</p><p className="s">{b}</p></li>)}</ol></T>
       <T c="w4"><Head t="Just added" to="/explore?sort=new" /><div className="lst bzl">{rec.map((l) => <Mini key={l.id} l={l} />)}</div></T>
-      <section className="bz w6 bz-dark bzo"><div><Logo h={22} sub="Partner" /><h2 className="hx">Put your empty space to work</h2><p>List a warehouse, a floor, a yard or a few parking bays, and decide who to rent to.</p><div className="row g8 wrap"><Btn onClick={() => need('list')}>List your space free</Btn><Btn kind="sec" to="/for-partners">See how it works</Btn></div></div><img src={img('marketing/owner-listing') || art('role-partner', v.c)} alt="" loading="lazy" /></section>
+      <section className="bz w6 bz-dark bzo"><div><Logo h={22} sub="Partner" /><h2 className="hx">Put your empty space to work</h2><p>List a warehouse, a floor, a yard or a few parking bays, and decide who to rent to.</p><div className="row g8 wrap"><Btn onClick={() => need('list')}>List your space free</Btn><Btn kind="sec" to="/for-partners">See how it works</Btn></div></div><img src={img('illustrations/auth-partner')} alt="" loading="lazy" /></section>
       <T c="w6"><Head t="Pricing for partners" p="Looking for space is always free." to="/pricing" l="Compare plans" /><dl className="bzr">{[['Free listing', 'Photos, enquiries and visits', '₹0'], ['Verified listing', 'We check the papers, once for each listing', inr(db.settings.verifyPrice)], ['Boost space', `Higher in search for ${p.map((x) => x.days).join(', ')} days`, `${inr(Math.min(...p.map((x) => x.price)))} to ${inr(Math.max(...p.map((x) => x.price)))}`]].map(([a, b, c]) => <div key={a}><dt><span className="b blk">{a}</span><span className="s mut">{b}</span></dt><dd className="num">{c}</dd></div>)}</dl><p className="s mut">These are concept prices. Spacely takes no commission on rent.</p></T>
       <T c="w5"><h2 className="h4">What we check, and what we don’t</h2><ul className="bzk">{([[<FileCheck size={22} />, 'Every listing', 'Clear photos, a real address and complete details.'], [<Seal s={22} />, 'Verified listings', 'Owner identity and property papers, compared by a person on our team.'], [<BadgeCheck size={22} />, 'Still up to you', 'Visit the space and read the agreement before you pay anyone.']] as [ReactNode, string, string][]).map(([i, a, b]) => <li key={a}>{i}<div><p className="b">{a}</p><p className="s mut">{b}</p></div></li>)}</ul></T>
       <section className="bz w7 bzq"><Head t="Common questions" to="/faq" l="All questions" /><Faqs list={[FAQ[0], FAQ[1], FAQ[2], FAQ[5]]} /></section></div></div>;
@@ -62,7 +62,7 @@ export function BentoHome({ rec, near, seen, last, news, nx, n }: { rec: Listing
     <div className="bzg">{close.slice(0, 2).map((l) => <Space key={l.id} l={l} c="w3" />)}<div className="bz w6 t2r bzm"><SpaceMap items={near.length ? near : live(db).slice(0, 6)} pick={(id) => nav('/property/' + id)} h={480} /></div><AreaList c={close.length ? 'w6' : 'w6 t2r'} tone="leaf" max={8} />
       {seen.length > 0 && <T c="w8"><h2 className="h4">Recently viewed</h2><div className="lst row3 bzl">{seen.map((l) => <Mini key={l.id} l={l} />)}</div></T>}<T c={seen.length ? 'w4' : 'w12'} tone="sky"><h2>Have space to rent out?</h2><p>Your account can list space too. A basic listing is free.</p><Btn to="/partner">List your space</Btn></T></div></div>;
 }
-const Acts = ({ list }: { list: [string, LucideIcon, string][] }) => <ul className="bzx">{list.map(([t, I, to]) => <li key={to}><Link to={to}><I size={20} aria-hidden="true" />{t}</Link></li>)}</ul>;
+const Acts = ({ list }: { list: [string, IconType, string][] }) => <ul className="bzx">{list.map(([t, I, to]) => <li key={to}><Link to={to}><I size={20} aria-hidden="true" />{t}</Link></li>)}</ul>;
 export function BentoPartner({ name, counts, all, liveN, review, views, saves, conv, todo, chart, best, table, visits, acts, profile }: { name: string; counts: [string, number, string][]; all: number; liveN: number; review: number; views: number; saves: number; conv: string; todo: ReactNode; chart: ReactNode; best?: Listing; table: ReactNode; visits: Visit[]; acts: Notif[]; profile?: [number, string] }) {
   const { db } = useStore();
   return <div className="bzg bzd"><T c="w6" tone="dark"><h1>Hello {name}</h1><p>{counts[0][1] ? `${plural(counts[0][1], 'new enquiry')} to answer.` : 'Every enquiry has a reply.'}</p><Acts list={[['Add space', Plus, '/partner/add'], ['Boost a listing', Zap, '/partner/boost'], ['Verify a listing', BadgeCheck, '/partner/verify']]} /></T>

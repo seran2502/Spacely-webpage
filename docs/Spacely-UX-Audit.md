@@ -1,6 +1,6 @@
-# Spacely Web V7: UX audit
+# Spacely Web V8: UX audit
 
-What was wrong in the version 2 preview or came up while building version 3, what was done, and how it was tested. Last checked 25 December 2026.
+What was wrong in the version 2 preview or came up while building version 3, what was done, and how it was tested. Last checked 30 December 2026. The newest results are in the last section. Older sections describe earlier designs.
 
 **Status words:** *Tested* means a script or a check on screen covered the fix. *Not tested* means no check was made.
 
@@ -119,51 +119,19 @@ Automatic accessibility rules find only part of all possible problems. This is n
 - Deployment on Vercel, because nothing is published without approval
 - Security. Login, payments and administrator access are simulated
 
-## The 20 versions, 24 December 2026
+## The app theme, 30 December 2026
 
-The results above are for the current design before the version switch was added. These were run after it.
-
-| Check | How | Result |
-|---|---|---|
-| Version switch | 11 checks at 1440 and 393 px: page, typed text and login stay, choice survives a refresh, keyboard close, every version differs | Passed |
-| Current design unchanged | Six pages compared with the V4 preview, at 1440 and 393 px | Same layout. Some lines and labels differ by a shade too small to see |
-| Journeys, current design | All 16, at 1440 and 393 px | Passed |
-| Journeys, versions 7 and 13 at 1440 px, 6 and 17 at 393 px | All 16 in each | Passed |
-| Accessibility rules | axe, levels A and AA, on 103 screens in each of the 20 versions, at 1440 and 393 px | No violations |
-| Sideways scrolling, missing photos, console errors | The same screens, and also at 768 and 360 px | None |
-
-Not tested for each version: every journey, every button, and the other widths. Safari, Firefox, real phones and screen readers are still not tested.
-
-## Versions 21 to 45, 25 December 2026
+The site took the final colours and theme of the Spacely apps. The 45 earlier versions and the version bar were removed.
 
 | Check | How | Result |
 |---|---|---|
-| Version switch | The same 11 checks, now over all 46 designs, at 1440 and 393 px | Passed |
-| New page tops and menus | `tests/tops.cjs` uses each control at the top of the landing page and each menu type, at 1440 and 393 px | Passed |
-| Journeys | All 16 in versions 21, 29, 35 and 40 at 1440 px, 23 and 45 at 393 px, and the current design at both | Two failed on the first run and passed when run again, see below. The rest passed |
-| Accessibility rules | axe, levels A and AA, on 103 screens in each of 21 to 45, at 1440 and 393 px | No violations, after one false report, see below |
-| Sideways scrolling | Seven main pages of 21 to 45 at 1200, 1024, 768 and 360 px, and all 103 screens at 1440 and 393 px | None |
-| Versions 1 to 20 | 320 saved screens compared with the earlier ones, and axe on 103 screens each at 1440 px | One changed text size in Tiles and Desktop, put back. Otherwise only dates differ |
-
-- **Journey 4, version 35:** the Compare button was hidden in the list beside the map. Fixed.
-- **Journey 8, version 23:** a wait ran out once, with several tests running together. It passed when run again. No fault was found.
-- **Accessibility, version 34 at 1440 px:** the rent labels on the seeker home page were reported because their photos had not loaded yet. Checked again with the photos loaded: no violations.
-
-Not tested for each version: every journey, every button and the other widths. Safari, Firefox, real phones and screen readers are still not tested.
-
-## Bento, the design the site opens in, 26 December 2026
-
-"Current design" in the sections above means the first design, now at `?v=0`.
-
-| Check | How | Result |
-|---|---|---|
-| Journeys | All 16 in Bento at 1440 and 393 px, and in the first design at 1440 px | Passed |
-| Version switch | `tests/versions.cjs` at 1440 and 393 px, changed to expect Bento first | Passed |
-| Accessibility rules | axe, levels A and AA, on 103 screens at 1440, 1200, 900, 768, 393 and 360 px | No violations |
+| Journeys | All 16 at 1440 and 393 px | Passed |
+| Accessibility rules, contrast included | axe, levels A and AA, on 103 screens at 1440, 1280, 1100, 768, 393 and 360 px | No violations |
 | Sideways scrolling, missing photos, console errors | The same screens | None |
-| Buttons and links | 1,092 buttons pressed and 250 links opened at 1440 px | No broken links. Three buttons on the partner overview were reported, see below |
-| Other versions unchanged | Position, size and colour of every element on seven pages, in the first design and versions 4, 7, 13, 17, 21, 26, 34, 39 and 45, at 1440 and 393 px, compared with the last commit | No differences |
+| Buttons and links | 810 buttons pressed and 226 links opened at 1440 px | All did something, no console errors |
+| Clean-up | Layout of 16 pages at 1440, 900 and 393 px before and after the versions were removed, before the new colours | Same, except the landing page and For partners, where a new drawing has another height |
 
-- **Reported buttons:** the phone menu button, which is hidden at 1440 px, and two chart bars. In a separate check the first bar showed its value when pressed.
+- The screen test reports a few labels as wider than their box: two map prices, a date under a chart and the remove button in Compare. The map prices and the date were checked by eye and can be read in full.
+- Chart bars are light orange on white, below 3 to 1. Each bar chart also shows its values, as numbers or in a table.
 
 Not tested: Safari, Firefox, real phones and screen readers.

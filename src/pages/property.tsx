@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, CalendarDays, Clock, Flag, Images, LockKeyhole, Maximize, MessageSquare, Navigation, Pencil, Ruler, Share2, Truck } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Clock, Flag, Images, LockKeyhole, Maximize, MessageSquare, Navigation, Pencil, Ruler, Share2, Truck } from '../components/icons';
 import { useStore } from '../lib/store';
 import { useGate } from '../lib/gate';
 import type { Listing } from '../lib/types';

@@ -1,7 +1,7 @@
 import { img } from '../lib/images';
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { BadgeCheck, CalendarDays, CreditCard, Flag, LayoutList, LifeBuoy, Mail, MessageSquare, Search, User } from 'lucide-react';
+import { BadgeCheck, CalendarDays, CreditCard, Flag, LayoutList, LifeBuoy, Mail, MessageSquare, Search, User } from '../components/icons';
 import { useStore } from '../lib/store';
 import { emailOk, inr, stamp } from '../lib/util';
 import { Badge, Btn, Done, Empty, Field, Note, Sel, Switch, Txt, useForm, wait, cx, Area } from '../components/ui';

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Briefcase, ChevronLeft, ChevronRight, Clock, Copy, Maximize, LocateFixed, Mail, Send } from 'lucide-react';
+import { Briefcase, ChevronLeft, ChevronRight, Clock, Copy, Maximize, LocateFixed, Mail, Send } from './icons';
 import { useStore } from '../lib/store';
 import { getWant, setWant, here, useGate } from '../lib/gate';
 import { GEO, LOCALITIES, SLOTS } from '../lib/seed';

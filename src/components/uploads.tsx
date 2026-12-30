@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, CheckCircle2, FileUp, ImagePlus, RotateCw, Star, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, CheckCircle2, FileUp, ImagePlus, RotateCw, Star, Trash2 } from './icons';
 import { useStore } from '../lib/store';
 import { MAX_MB, shrink } from '../lib/files';
 import { uid, photos } from '../lib/util';

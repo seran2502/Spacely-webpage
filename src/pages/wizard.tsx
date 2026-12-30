@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useBlocker, useNavigate, useParams } from 'react-router-dom';
-import { Building2, Check, Clock, Hash, IndianRupee, Layers, MapPin, Maximize, Navigation, Pencil, Plug, Plus, Ruler, Truck, User } from 'lucide-react';
+import { Building2, Check, Clock, Hash, IndianRupee, Layers, MapPin, Maximize, Navigation, Pencil, Plug, Plus, Ruler, Truck, User } from '../components/icons';
 import { useStore } from '../lib/store';
 import { AMENITIES, EXTRA, GEO } from '../lib/seed';
 import type { Category, Listing } from '../lib/types';
