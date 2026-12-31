@@ -67,3 +67,35 @@
 @media(min-width:761px) and (max-width:1100px){.bzt{grid-template-columns:1fr 1fr}}
 .bzt .b{overflow-wrap:anywhere}
 .bn a.on .bdg{background:#fff;color:var(--ink)}
+
+/* Login and sign-up. On a phone everything is one column. */
+.pair,.auF{display:contents}
+/* On a computer the page is exactly as high as the window and never scrolls. The form itself scrolls only if messages make it longer than the window. */
+@media(min-width:1024px) and (min-height:560px){
+.au:not(.one){flex:none;height:100dvh;min-height:0;overflow:hidden;grid-template-rows:minmax(0,1fr)}
+.au:not(.one) .auL{padding:clamp(20px,4vh,40px);min-height:0;gap:16px}.au:not(.one) .auL .illo{flex:0 1 auto;min-height:0}
+.au:not(.one) .auR{padding:clamp(10px,3vh,40px) 24px;min-height:0;overflow-y:auto}
+.au:not(.one) .auB{max-width:520px;gap:clamp(4px,1.2vh,12px)}.au:not(.one) .auT:has(.aulg){display:none}
+.au:not(.one) form.col{gap:clamp(7px,1.5vh,16px)}
+.au:not(.one) h1{font-size:clamp(26px,4vh,34px);line-height:1.2}
+.au:not(.one) .inp{height:clamp(44px,5.8vh,52px);min-height:0}.au:not(.one) .inp input{height:42px}.au:not(.one) .btn{min-height:clamp(44px,5.4vh,48px)}
+.au:not(.one) .fld{gap:clamp(3px,.7vh,6px)}.au:not(.one) .sgm{margin:0}.au:not(.one) .sgm a{min-height:clamp(44px,6vh,56px)}
+.au:not(.one) :is(.tap,.opt){min-height:28px}.au:not(.one) .rules{font-size:13px;line-height:18px;gap:2px 12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:inherit;column-gap:12px;align-items:start}.pair .rules{grid-column:1/3;grid-row:2}
+.au:not(.one) form>div:has(>.opt){display:flex;align-items:center;gap:8px}.au:not(.one) form>div>.opt{width:auto;flex:none}.au:not(.one) .ferr{font-size:13px;line-height:18px}
+.socs{display:grid;grid-template-columns:repeat(3,1fr)}.cw0{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.auF{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:28px}
+.auF .demo{position:relative;border:0;padding:0;background:none}.auF .demo summary{font-size:14px;font-weight:600}.auF .demo[open] summary{margin:0}
+.auF .demo[open]::details-content{position:absolute;left:0;bottom:calc(100% + 8px);width:300px;background:var(--card);border-radius:16px;padding:16px;box-shadow:0 0 0 1px var(--line),0 12px 32px -8px rgba(74,48,40,.35);z-index:5}
+.adl{min-height:100dvh;padding-block:clamp(8px,3vh,24px)}.adl .pad2{padding-block:clamp(16px,3vh,32px);gap:clamp(8px,2vh,16px)}
+}
+/* Small laptop windows */
+@media(min-width:1024px) and (min-height:560px) and (max-height:700px){
+.au:not(.one) .auL{padding:16px 24px}.au:not(.one) .auq{font-size:26px;line-height:32px}
+.au:not(.one) .auR{padding-block:8px}.au:not(.one) .auB{max-width:560px}.au:not(.one) h1{font-size:24px;line-height:28px}
+.au:not(.one) .sgm{padding:4px}.au:not(.one) .sgm a{flex-direction:row;gap:8px;min-height:36px}
+.au:not(.one) .inp{height:42px}.au:not(.one) .inp input{height:40px}.au:not(.one) .fld>label{line-height:18px}.au:not(.one) .btn{min-height:42px}.au:not(.one) :is(.tap,.opt,.auF){min-height:24px}
+.au:not(.one) form .rules{display:flex;justify-content:space-between;gap:8px;font-size:12px}.au:not(.one) .rules li{gap:3px}
+.au:not(.one) .ferr{font-size:12px;line-height:16px}.au:not(.one) .auB:has(.ferr) .auT+h1+p.mut{display:none}
+}
+@media(min-width:1024px) and (min-height:560px) and (max-height:620px){.au:not(.one) .auT+h1+p.mut{display:none}.au:not(.one) .auB:has(.ferr) form.col{gap:4px}.au:not(.one) .auR:has(.ferr){padding-block:4px}}

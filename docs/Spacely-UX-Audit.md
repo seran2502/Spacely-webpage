@@ -135,3 +135,7 @@ The site took the final colours and theme of the Spacely apps. The 45 earlier ve
 - Chart bars are light orange on white, below 3 to 1. Each bar chart also shows its values, as numbers or in a table.
 
 Not tested: Safari, Firefox, real phones and screen readers.
+
+### Login and sign-up without scrolling, 31 December 2026
+
+On a computer (window at least 1024 px wide and 560 px high) the login and sign-up pages are exactly as high as the window. Checked at 11 window sizes from 1024 × 768 and 1280 × 585 to 1920 × 1080, for Spacely and Spacely Partner: no scrolling. With every sign-up message showing, there was none either at the four sizes checked. If the browser text is enlarged a lot, the form scrolls inside its own half so nothing is cut off. Phone and tablet pages did not change.
